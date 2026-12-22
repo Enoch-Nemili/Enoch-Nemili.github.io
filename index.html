@@ -529,13 +529,13 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           <div class="body">
             <div class="tagline"><span class="label">Multi-agent · LangGraph</span><span class="ver">v0.1.0</span></div>
             <h3><a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">CodeAgent</a></h3>
-            <p>Multi-agent code review for GitHub pull requests. Logic, style and security agents run in parallel on LangGraph and return schema-validated findings. An orchestrator removes duplicates and produces a single prioritized report that can be posted back to the pull request.</p>
+            <p>Multi-agent code review for GitHub pull requests: logic, style and security agents run in parallel on LangGraph and return schema-validated findings. A seeded-bug benchmark (20 bugs, 6 clean files, run on Ollama) showed the pipeline was silently discarding correct findings whose category was missing from the schema, and that models misplace bugs when they must count lines. Fixing both raised recall from 50% to 75%. Specialists beat one combined prompt on recall in every run, while the single prompt was more precise.</p>
             <div class="metrics">
-              <div><b>3</b><span>specialist agents in parallel</span></div>
-              <div><b>28</b><span>tests, plus mypy and ruff in CI</span></div>
-              <div><b>Typed</b><span>Pydantic findings</span></div>
+              <div><b>50% → 75%</b><span>seeded bugs caught after two benchmark-driven fixes</span></div>
+              <div><b>75% vs 60%</b><span>specialists vs one prompt (precision 65% vs 92%)</span></div>
+              <div><b>45</b><span>tests, plus mypy and ruff in CI</span></div>
             </div>
-            <div class="stack">LangGraph · OpenAI · PyGithub · Pydantic · Click · Rich</div>
+            <div class="stack">LangGraph · Ollama / OpenAI · PyGithub · Pydantic · Click · pytest</div>
             <div class="links">
               <a href="https://enoch-nemili.github.io/codeagent-ai/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">Source code</a>
