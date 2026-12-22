@@ -373,26 +373,26 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
         <button class="btn" type="button" data-copy><svg><use href="#i-copy"/></svg>Copy email</button>
         <a class="btn" href="https://github.com/Enoch-Nemili" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/enoch-nemili/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
-        <a class="btn locked" data-resume aria-disabled="true" title="Resume available on request"><svg><use href="#i-lock"/></svg><span data-resume-label="Resume">Resume on request</span></a>
+        <a class="btn" data-resume hidden><svg><use href="#i-arrow"/></svg>Resume</a>
       </div>
     </div>
     <figure class="portrait">
       <img src="assets/photo.jpg" alt="Portrait of Enoch Nemili" width="200" height="240">
-      <figcaption><span class="dot"></span>Open to full-time roles</figcaption>
+      <figcaption><span class="dot"></span>Seeking internships</figcaption>
     </figure>
   </section>
 
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>5</b><span>open-source projects</span></div>
+      <div><b>6</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
   </div>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Five projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Six projects</span></div></div>
     <div>
       <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
       <div class="work">
@@ -419,6 +419,29 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           </div>
         </article>
 
+        <article class="proj feature" id="p-aegis">
+          <a class="shot" href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener"><img src="assets/aegis.png" alt="Aegis AI: a prompt-injection attack hidden in base64, blocked at the second guardrail" width="1280" height="640"></a>
+          <div class="body">
+            <div class="lead">
+              <div class="tagline"><span class="label">LLM guardrails · AI safety</span><span class="ver">v1.0.0</span></div>
+              <h3><a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Aegis AI</a></h3>
+              <p>A guardrails layer for LLM applications. Six pluggable checks screen every message going into a model and every answer coming out: PII redaction, prompt-injection scoring, toxicity filtering, hallucination detection against source documents, output validation and per-user rate limiting, served through FastAPI and a CLI. Testing under concurrency exposed a bug where shared guardrail state could pass one user's SSN through unredacted; every guardrail is now stateless and the rate limiter is lock-protected. The live demo runs the real Python package in the browser.</p>
+            </div>
+            <div class="side">
+              <div class="metrics">
+                <div><b>6</b><span>guardrails in one fail-fast pipeline</span></div>
+                <div><b>83</b><span>tests at 98% coverage, including concurrency tests</span></div>
+                <div><b>0 servers</b><span>the demo runs the package in the browser via Pyodide</span></div>
+              </div>
+              <div class="stack">Python · FastAPI · Pydantic · pytest · Docker · Pyodide · GitHub Actions</div>
+              <div class="links">
+                <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="proj" id="p-papermind">
           <a class="shot" href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener"><img src="assets/papermind.png" alt="PaperMind: a searchable, citable library of research papers for AI assistants" width="1280" height="640"></a>
           <div class="body">
@@ -432,6 +455,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             </div>
             <div class="stack">Python · MCP · pgvector · Postgres FTS · Docker · GitHub Actions</div>
             <div class="links">
+              <a href="https://enoch-nemili.github.io/papermind/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener">Source code</a>
               <button type="button" data-lb="assets/papermind-demo.gif" data-cap="PaperMind answering with citations from the paper library.">Watch the demo</button>
             </div>
@@ -451,6 +475,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             </div>
             <div class="stack">PyTorch · YOLOv11 · ByteTrack · Gemini / Ollama · Pydantic</div>
             <div class="links">
+              <a href="https://enoch-nemili.github.io/sentryeye/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener">Source code</a>
               <button type="button" data-lb="assets/sentryeye-gate.png" data-cap="Accident and normal videos overlap, so a learned gate gives a tunable recall curve instead of a single fixed point.">View results chart</button>
             </div>
@@ -470,6 +495,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             </div>
             <div class="stack">PySpark · LightGBM · ONNX · Java · Spring Boot · Redis · Kafka · Elasticsearch</div>
             <div class="links">
+              <a href="https://enoch-nemili.github.io/ecommerce-recsys/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener">Source code</a>
             </div>
           </div>
@@ -488,6 +514,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             </div>
             <div class="stack">LangGraph · OpenAI · PyGithub · Pydantic · Click · Rich</div>
             <div class="links">
+              <a href="https://enoch-nemili.github.io/codeagent-ai/" target="_blank" rel="noopener">Live demo</a>
               <a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">Source code</a>
             </div>
           </div>
@@ -597,7 +624,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <section class="wrap sec" id="contact">
     <div class="margin"><div class="stick"><h2>Contact</h2></div></div>
     <div>
-      <p class="intro">I am seeking full-time software engineering roles in AI infrastructure, backend and data systems. The best way to reach me is by email.</p>
+      <p class="intro">I am seeking software engineering internships in AI infrastructure, backend and data systems. The best way to reach me is by email.</p>
       <div class="mailrow">
         <a class="mail" href="mailto:enoch.nemili@gwmail.gwu.edu">enoch.nemili@gwmail.gwu.edu</a>
         <button class="btn" type="button" data-copy><svg><use href="#i-copy"/></svg>Copy</button>
@@ -605,7 +632,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
       <div class="ctas">
         <a class="btn" href="https://www.linkedin.com/in/enoch-nemili/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/Enoch-Nemili" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
-        <a class="btn locked" data-resume aria-disabled="true" title="Resume available on request"><svg><use href="#i-lock"/></svg><span data-resume-label="Resume">Resume on request</span></a>
+        <a class="btn" data-resume hidden><svg><use href="#i-arrow"/></svg>Resume</a>
       </div>
     </div>
   </section>
@@ -643,16 +670,10 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   const EMAIL = "enoch.nemili@gwmail.gwu.edu";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Resume stays locked until Enoch adds one. To turn it on, put resume.pdf
+  /* Resume buttons stay hidden until Enoch adds one. To turn it on, put resume.pdf
      next to index.html and set RESUME = "resume.pdf". */
   const RESUME = "";
-  if (RESUME) $$("[data-resume]").forEach(a => {
-    a.href = RESUME; a.target = "_blank"; a.rel = "noopener";
-    a.classList.remove("locked"); a.removeAttribute("aria-disabled"); a.removeAttribute("title");
-    const l = a.querySelector("[data-resume-label]"); if (l) l.textContent = l.dataset.resumeLabel;
-    const i = a.querySelector("use"); if (i) i.setAttribute("href", "#i-arrow");
-  });
-  $$("[data-resume].locked").forEach(a => a.addEventListener("click", e => { e.preventDefault(); toast("Resume available on request. Please email me."); }));
+  if (RESUME) $$("[data-resume]").forEach(a => { a.href = RESUME; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
 
   let tt;
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2400); }
