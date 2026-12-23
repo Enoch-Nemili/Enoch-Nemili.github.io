@@ -385,14 +385,14 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>7</b><span>open-source projects</span></div>
+      <div><b>8</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
   </div>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Seven projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eight projects</span></div></div>
     <div>
       <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
       <div class="work">
@@ -460,6 +460,29 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
               <div class="links">
                 <a href="https://enoch-nemili.github.io/evalforge/" target="_blank" rel="noopener">Live report</a>
                 <a href="https://github.com/Enoch-Nemili/evalforge" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj feature" id="p-gateway">
+          <a class="shot" href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener"><img src="assets/llm-gateway.png" alt="LLM Gateway: routing and a semantic cache cut notional cost 50% with no wrong cache hits" width="1280" height="640"></a>
+          <div class="body">
+            <div class="lead">
+              <div class="tagline"><span class="label">LLM platform · Routing · Caching</span><span class="ver">v0.1.0</span></div>
+              <h3><a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">LLM Gateway</a></h3>
+              <p>One OpenAI-compatible endpoint in front of several local models, with what an internal AI platform needs: complexity-based routing with fallback and a circuit breaker, a semantic cache, per-team token budgets and rate limits, and Prometheus metrics with a live dashboard. A load test checks answers as well as speed, including look-alike prompts a cache must not answer. The first run showed a 7B model timing out under concurrent load and quietly shifting traffic to the fallback model, so the report now separates routing decisions from the model that actually answered.</p>
+            </div>
+            <div class="side">
+              <div class="metrics">
+                <div><b>−50%</b><span>notional cost with routing + cache, every answer still passing its check</span></div>
+                <div><b>0 / 8</b><span>look-alike prompts wrongly served from cache (86% of repeats and paraphrases hit)</span></div>
+                <div><b>35</b><span>tests at 99% coverage</span></div>
+              </div>
+              <div class="stack">Python · FastAPI · Ollama · Prometheus · NumPy · pytest · GitHub Actions</div>
+              <div class="links">
+                <a href="https://github.com/Enoch-Nemili/llm-gateway#results" target="_blank" rel="noopener">Results</a>
+                <a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">Source code</a>
               </div>
             </div>
           </div>
@@ -795,6 +818,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
     ["skillbench", "Project", go("#p-skillbench")],
     ["Aegis AI", "Project", go("#p-aegis")],
     ["EvalForge", "Project", go("#p-evalforge")],
+    ["LLM Gateway", "Project", go("#p-gateway")],
     ["PaperMind", "Project", go("#p-papermind")],
     ["SentryEye", "Project", go("#p-sentryeye")],
     ["E-Commerce RecSys", "Project", go("#p-recsys")],
