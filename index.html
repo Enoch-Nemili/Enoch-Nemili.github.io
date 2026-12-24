@@ -385,14 +385,14 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>8</b><span>open-source projects</span></div>
+      <div><b>9</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
   </div>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eight projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Nine projects</span></div></div>
     <div>
       <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
       <div class="work">
@@ -425,18 +425,41 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">LLM guardrails · AI safety</span><span class="ver">v1.0.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Aegis AI</a></h3>
-              <p>A guardrails layer for LLM applications. Six pluggable checks screen every message going into a model and every answer coming out: PII redaction, prompt-injection scoring, toxicity filtering, hallucination detection against source documents, output validation and per-user rate limiting, served through FastAPI and a CLI. Testing under concurrency exposed a bug where shared guardrail state could pass one user's SSN through unredacted; every guardrail is now stateless and the rate limiter is lock-protected. The live demo runs the real Python package in the browser.</p>
+              <p>A guardrails layer for LLM applications. Six pluggable checks screen every message going into a model and every answer coming out: PII redaction, prompt-injection scoring, toxicity filtering, hallucination detection against source documents, output validation and per-user rate limiting, served through FastAPI and a CLI. Testing under concurrency exposed a bug where shared guardrail state could pass one user's SSN through unredacted; every guardrail is now stateless and the rate limiter is lock-protected. Red-teaming later showed it missed attacks hidden in retrieved documents and disguised with encodings or look-alike letters; those fixes cut successful attacks from 79% to 4%, with 122 tests. The live demo runs the real Python package in the browser.</p>
             </div>
             <div class="side">
               <div class="metrics">
                 <div><b>6</b><span>guardrails in one fail-fast pipeline</span></div>
-                <div><b>83</b><span>tests at 98% coverage, including concurrency tests</span></div>
+                <div><b>79% → 4%</b><span>attacks getting through after red-team hardening</span></div>
                 <div><b>0 servers</b><span>the demo runs the package in the browser via Pyodide</span></div>
               </div>
               <div class="stack">Python · FastAPI · Pydantic · pytest · Docker · Pyodide · GitHub Actions</div>
               <div class="links">
                 <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
                 <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj feature" id="p-redteam">
+          <a class="shot" href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener"><img src="assets/redteam-lab.png" alt="Red Team Lab: attacks getting past the Aegis guardrails fell from 79% to 4%" width="1280" height="640"></a>
+          <div class="body">
+            <div class="lead">
+              <div class="tagline"><span class="label">AI safety · Red-teaming · Evaluation</span><span class="ver">v0.1.0</span></div>
+              <h3><a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Red Team Lab</a></h3>
+              <p>Automated red-teaming of my own guardrails framework, Aegis: 207 attacks spanning reworded and role-play jailbreaks, nine disguises (leetspeak, look-alike letters, zero-width spaces, base64, ROT13…), other languages, attacks planted in retrieved documents, and PII written in unusual formats. It found that Aegis never scanned retrieved documents and that almost every disguise beat its keyword filter. The fixes cut successful attacks from 79% to 4% with no false positives, and a CI gate fails any change that reopens a hole. The 8% still getting through on held-out attacks shows the limit of rule-based guardrails.</p>
+            </div>
+            <div class="side">
+              <div class="metrics">
+                <div><b>79% → 4%</b><span>attacks getting past the guardrails (held-out: 78% → 8%)</span></div>
+                <div><b>100% → 0%</b><span>indirect prompt injection via retrieved documents</span></div>
+                <div><b>9% → 0%</b><span>false positives on normal requests</span></div>
+              </div>
+              <div class="stack">Python · Aegis · pytest · GitHub Actions (regression gate)</div>
+              <div class="links">
+                <a href="https://github.com/Enoch-Nemili/redteam-lab#results" target="_blank" rel="noopener">Results</a>
+                <a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Source code</a>
               </div>
             </div>
           </div>
@@ -817,6 +840,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
     ["Contact", "Section", go("#contact")],
     ["skillbench", "Project", go("#p-skillbench")],
     ["Aegis AI", "Project", go("#p-aegis")],
+    ["Red Team Lab", "Project", go("#p-redteam")],
     ["EvalForge", "Project", go("#p-evalforge")],
     ["LLM Gateway", "Project", go("#p-gateway")],
     ["PaperMind", "Project", go("#p-papermind")],
