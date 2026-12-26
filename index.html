@@ -240,7 +240,7 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>11</b><span>open-source projects</span></div>
+      <div><b>12</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
@@ -275,7 +275,7 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
   </section>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eleven projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Twelve projects</span></div></div>
     <div>
       <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
       <div class="pick">
@@ -286,6 +286,7 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
           <button type="button" role="tab" id="t-gateway" aria-controls="p-gateway" aria-selected="false" tabindex="-1">LLM Gateway</button>
           <button type="button" role="tab" id="t-evalforge" aria-controls="p-evalforge" aria-selected="false" tabindex="-1">EvalForge</button>
           <button type="button" role="tab" id="t-aegis" aria-controls="p-aegis" aria-selected="false" tabindex="-1">Aegis AI</button>
+          <button type="button" role="tab" id="t-visualized" aria-controls="p-visualized" aria-selected="false" tabindex="-1">AI, Visualized</button>
           <button type="button" role="tab" id="t-skillbench" aria-controls="p-skillbench" aria-selected="false" tabindex="-1">skillbench</button>
           <button type="button" role="tab" id="t-papermind" aria-controls="p-papermind" aria-selected="false" tabindex="-1">PaperMind</button>
           <button type="button" role="tab" id="t-sentryeye" aria-controls="p-sentryeye" aria-selected="false" tabindex="-1">SentryEye</button>
@@ -387,6 +388,20 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
             <div class="links">
             <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
             <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
+          <article class="proj" id="p-visualized" role="tabpanel" aria-labelledby="t-visualized">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Interactive design · Machine learning</span><span class="ver">v0.1.0</span></div>
+            <h3>AI, Visualized</h3>
+            <p>Six interactive posters that show how AI works, made so anyone can understand them. Each one runs a small, real model in your browser: a language model that guesses the next word, a neural network that learns from dots you draw, an attention head that works out how to spell backwards, and more. It uses no frameworks and no server.</p>
+            <div class="metrics">
+            <div><b>6</b><span>posters, each running a real model</span></div><div><b>0</b><span>servers or paid services needed</span></div><div><b>20</b><span>automated tests, covering every example shown</span></div>
+            </div>
+            <div class="stack">JavaScript · Canvas · GloVe word vectors · Design · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/ai-visualized/" target="_blank" rel="noopener">Open the posters</a>
+            <a href="https://github.com/Enoch-Nemili/ai-visualized" target="_blank" rel="noopener">Source code</a>
             </div>
           </article>
           <article class="proj" id="p-skillbench" role="tabpanel" aria-labelledby="t-skillbench">
@@ -539,7 +554,7 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
       <div class="entry">
         <span class="meta">IEEE ICCMC 2025</span>
         <div>
-          <div class="ttl">Emotion and Sentiment Detection on Twitter Data with Generative AI</div>
+          <div class="ttl">Enhancing Emotion Detection in Social Media with a Generative AI Approach to Analyzing Twitter Reviews</div>
           <p>Co-author.</p>
           <div class="links"><a href="https://doi.org/10.1109/ICCMC65190.2025.11140600" target="_blank" rel="noopener">DOI 10.1109/ICCMC65190.2025.11140600</a></div>
         </div>
@@ -791,6 +806,11 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
         for (let r = 0; r < rows; r++) { let x = W * .08, i = 0; const y = H * .13 + r * rh; while (x < W * .88) { const w = 26 + h(r * 17 + i) * 74, priv = h(r * 31 + i * 7) > .80; if (x + w > W * .93) break; const done = sx > x + w; slab(x, y, w, 12, priv ? C.bad : C.faint, priv ? 1 : .38); if (priv && done) slab(x - 5, y - 6, w + 10, 24, C.fg); x += w + 14; i++; } }
         if (p < .64) { const q = g.createLinearGradient(sx - 90, 0, sx, 0); q.addColorStop(0, C.sky + "00"); q.addColorStop(1, C.sky); g.globalAlpha = .45; g.fillStyle = q; g.fillRect(sx - 90, 0, 90, H); g.globalAlpha = 1; line(sx, 0, sx, H, C.accent, 3); }
       },
+      /* six colored posters turning over */
+      visualized(t) {
+        const cols = ["#ff5c38", "#2b50ff", "#ffc820", "#1fc98f", "#b9a2ff", "#ff93c4"], n = 6, w = W * .79 / n, hh = H * .62, y = H * .13;
+        for (let i = 0; i < n; i++) { const q = t * .5 - i * .13, a = Math.floor(q), p = ease((q - a) * 2.6), k = Math.abs(Math.cos(p * Math.PI)), c = cols[mod(i + a + (p > .5 ? 1 : 0), n)], x = W * .06 + i * (w + W * .012), sw = w * k; slab(x + (w - sw) / 2, y, sw, hh, c); if (k > .55) { const kind = mod(i + a + (p > .5 ? 1 : 0), 3), cx = x + w / 2 + hh * .1, cy = y + hh / 2, ink = "#15120f"; if (kind === 0) for (let j = 0; j < 4; j++) slab(cx - w * .26, y + hh * (.2 + j * .16), w * [.5, .36, .22, .12][j], hh * .1, ink); else if (kind === 1) dot(cx, cy, Math.min(w, hh) * .24, ink); else for (let j = 0; j < 5; j++) slab(cx - w * .26 + j * w * .1, y + hh * (.7 - j * .12), w * .085, hh * .1, ink); } }
+      },
       /* same tasks without and with the skill: 0 of 6, then 6 of 6 */
       skillbench(t) {
         const p = mod(t, 5.5) * 2.2, s = Math.min(W * .125, 86), x0 = (W - s * 6) / 2, sz = Math.min(s * .66, H * .27);
@@ -916,6 +936,7 @@ dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-w
     ["Contact", "Section", go("#contact")],
     ["skillbench", "Project", go("#p-skillbench")],
     ["Aegis AI", "Project", go("#p-aegis")],
+    ["AI, Visualized", "Project", go("#p-visualized")],
     ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
     ["Red Team Lab", "Project", go("#p-redteam")],
