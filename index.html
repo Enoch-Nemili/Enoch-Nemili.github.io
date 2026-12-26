@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,425 +8,183 @@
 <meta property="og:description" content="Software engineer in Washington, DC: AI infrastructure, RAG and MCP servers, LLM evals, backend and data systems.">
 <meta property="og:image" content="https://enoch-nemili.github.io/assets/skillbench.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#080D19">
+<meta name="theme-color" content="#BFE6F8">
 <link rel="icon" href="assets/photo.jpg">
 <title>Enoch Nemili</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<script>try { if (localStorage.getItem("pf-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("site-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <style>
-/* Layout: a classic curriculum-vitae page. A quiet header, the name set large in a book serif, then
-   sections laid out like a printed CV: the section title in a left column, the content on the right,
-   divided by hairline rules. Light paper by default with a navy accent; a dark mode is available. */
+/* Sky and wind: pale air, one sky blue, slate ink. Headlines lean forward and every edge that is cut
+   is cut on the same 12-degree diagonal. */
 :root {
-  --bg: #FBFBFA;        /* paper */
-  --surface: #FFFFFF;   /* cards and charts */
-  --surface-2: #F2F2EF; /* hover, image wells */
-  --line: #E1E0DB;      /* hairline rules */
-  --fg: #17191D;        /* ink */
-  --muted: #50545C;     /* secondary ink */
-  --faint: #81858D;     /* captions, the "before" mark */
-  --accent: #1E3A6E;    /* navy: links, focus, the "after" mark */
-  --accent-soft: rgba(30,58,110,.07);
-  --on-accent: #FFFFFF;
-  --good: #2F7A4D;      /* status: open to work */
-
-  --f-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --step-0: 1rem;
-  --step-1: 1.125rem;
-  --step-2: 1.4rem;
-  --step-3: clamp(1.6rem, 1.3rem + 1vw, 2rem);
-  --step-5: clamp(2.8rem, 1.9rem + 3.6vw, 4.6rem);
-  --radius: 10px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111215; --surface: #17181C; --surface-2: #1E2025; --line: #2B2D33;
-    --fg: #ECEBE7; --muted: #A4A7AE; --faint: #7F838B; --accent: #A9BDE6;
-    --accent-soft: rgba(169,189,230,.10); --on-accent: #111215; --good: #7CC59A;
-    color-scheme: dark;
-  }
+  --bg: #F2F8FB; --surface: #FFFFFF; --surface-2: #E4F0F7; --line: #C9DCE7;
+  --fg: #0C1D2D; --muted: #43586A; --faint: #5D7284; --accent: #0A6F9F; --sky: #63C8F1; --air: #CDEBF9;
+  --accent-soft: rgba(99,200,241,.20); --on-accent: #FFFFFF; --good: #1F7A55; --bad: #D93A4A; --rule: #B4CEDD; --hero-a: #BFE6F8; --hero-b: #F2F8FB;
+  --f-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --f-body: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cut: 22px; color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #111215; --surface: #17181C; --surface-2: #1E2025; --line: #2B2D33;
-  --fg: #ECEBE7; --muted: #A4A7AE; --faint: #7F838B; --accent: #A9BDE6;
-  --accent-soft: rgba(169,189,230,.10); --on-accent: #111215; --good: #7CC59A;
-  color-scheme: dark;
+  --bg: #0A1621; --surface: #11222F; --surface-2: #172C3C; --line: #264051;
+  --fg: #EEF7FB; --muted: #AFC4D2; --faint: #8CA4B4; --accent: #7DD3F7; --sky: #4DB9E6; --air: #17405A;
+  --accent-soft: rgba(99,200,241,.14); --on-accent: #08202F; --good: #7AD6A8; --bad: #FF6B78; --rule: #2F4D61; --hero-a: #123A54; --hero-b: #0A1621; color-scheme: dark;
 }
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 400 var(--step-0)/1.65 var(--f-body);
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 60; background: var(--bg);
-}
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--accent); color: var(--on-accent); }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); }
+body { margin: 0; color: var(--fg); background: var(--bg); font: 400 1.0625rem/1.62 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; } img { max-width: 100%; display: block; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--sky); color: #08202F; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.label { font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.label { font-size: .875rem; font-weight: 500; color: var(--faint); }
+.wrap { max-width: 1240px; margin-inline: auto; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, .big { font-family: var(--f-display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: -.005em; margin: 0; }
 
-.wrap {
-  max-width: 1120px; margin-inline: auto;
-  padding-left: max(24px, env(safe-area-inset-left, 0px));
-  padding-right: max(24px, env(safe-area-inset-right, 0px));
-}
-
-/* ---------- header ---------- */
-.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-.brand { font-family: var(--f-display); font-size: 1.25rem; font-weight: 500; white-space: nowrap; }
-.nav { display: flex; gap: 2px; margin-left: auto; }
-.nav a { font-size: .875rem; color: var(--muted); padding: 6px 11px; border-radius: 6px; transition: color .15s; }
-.nav a:hover, .nav a.on { color: var(--fg); }
-.nav a.on { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.tools { display: flex; gap: 6px; align-items: center; }
-.icon-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 8px;
-  border: 1px solid var(--line); background: transparent; border-radius: 7px; cursor: pointer;
-  color: var(--muted); font-size: .8125rem; transition: color .15s, border-color .15s;
-}
-.icon-btn:hover { color: var(--fg); border-color: var(--faint); }
-.icon-btn svg { width: 15px; height: 15px; }
-.menu-btn { display: none; }
-.theme-sun { display: none; }
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
+.top:not(.moved) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; } .top.moved { border-color: var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { font: italic 800 1.5rem/1 var(--f-display); text-transform: uppercase; white-space: nowrap; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { font-size: .97rem; font-weight: 500; padding: 7px 12px; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: var(--accent); transform: scaleX(0) skewX(-30deg); transform-origin: left; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.nav a:hover::after, .nav a.on::after { transform: scaleX(1) skewX(-30deg); }
+.tools { display: flex; gap: 8px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; min-width: 38px; padding: 0 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: .9rem; border-radius: 4px; }
+.icon-btn:hover { border-color: var(--accent); } .icon-btn svg { width: 16px; height: 16px; }
+.menu-btn { display: none; } .theme-sun { display: none; }
 :root[data-theme="dark"] .theme-sun { display: block; } :root[data-theme="dark"] .theme-moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-sun { display: block; }
-  :root:not([data-theme="light"]) .theme-moon { display: none; }
-}
 
-/* ---------- hero ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: start; padding-block: 80px 64px; }
-.hero .eyebrow { margin: 0 0 18px; }
-h1 { font-family: var(--f-display); font-weight: 400; font-size: var(--step-5); line-height: 1; letter-spacing: -.02em; margin: 0 0 14px; font-optical-sizing: auto; }
-.title { font-family: var(--f-display); font-style: italic; font-size: var(--step-2); color: var(--muted); margin: 0 0 28px; }
-.lede { font-size: var(--step-1); color: var(--muted); max-width: 38em; margin: 0 0 32px; text-wrap: pretty; line-height: 1.7; }
-.lede strong { color: var(--fg); font-weight: 500; }
+/* opening */
+.stage { position: relative; isolation: isolate; overflow: clip; margin-top: -69px; padding-top: 69px; background: linear-gradient(168deg, var(--hero-a) 0, var(--hero-b) 78%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 29vw, 390px); gap: 24px 56px; align-items: center; min-height: min(740px, calc(100svh - 190px)); padding-block: 48px 56px; }
+h1 { font-size: clamp(5rem, 13.4vw, 12.6rem); line-height: .80; margin: 0 0 30px -.03em; }
+.slash { display: block; position: relative; color: transparent; width: max-content; padding-right: .08em; }
+.slash::before, .slash::after { content: attr(data-t); position: absolute; inset: 0; color: var(--fg); }
+.slash::before { clip-path: polygon(-5% -20%, 110% -20%, 110% 36.6%, -5% 60.6%); transform: translateX(.013em); animation: cutA .75s cubic-bezier(.16,.9,.2,1) .1s backwards; }
+.slash::after { clip-path: polygon(-5% 62.4%, 110% 38.4%, 110% 130%, -5% 130%); transform: translateX(-.013em); animation: cutB .75s cubic-bezier(.16,.9,.2,1) .1s backwards; }
+@keyframes cutA { from { transform: translateX(.34em); opacity: 0; } } @keyframes cutB { from { transform: translateX(-.34em); opacity: 0; } }
+.title { font-size: 1.5rem; font-weight: 600; margin: 0 0 12px; }
+.lede { font-size: 1.16rem; max-width: 35em; margin: 0 0 30px; color: var(--fg); text-wrap: pretty; } .lede strong { font-weight: 600; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 17px; border-radius: 7px;
-  border: 1px solid var(--line); background: var(--surface); font-size: .9375rem; font-weight: 500; cursor: pointer;
-  transition: border-color .15s, background .15s, color .15s;
-}
-.btn:hover { border-color: var(--faint); }
-.btn svg { width: 16px; height: 16px; }
-.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.btn.primary:hover { filter: brightness(1.12); }
-.btn.locked, .locked { opacity: .55; cursor: not-allowed; }
-.btn.locked:hover { border-color: var(--line); }
-.portrait { width: 200px; margin: 0; }
-.portrait img { width: 200px; height: 240px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); filter: saturate(.92); }
-.portrait figcaption { margin-top: 10px; font-size: .8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); flex: none; }
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; border-radius: 4px; transition: border-color .15s, background .15s, transform .2s; }
+.btn:hover { border-color: var(--accent); } .btn svg { width: 17px; height: 17px; }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); padding: 0 34px 0 24px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); border-radius: 0; }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateX(4px); }
+.portrait { margin: 0; position: relative; justify-self: end; width: 100%; }
+.portrait .frame { position: relative; aspect-ratio: 4 / 5; clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%); background: var(--sky); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.38); transform-origin: 52% 58%; }
+.portrait::before { content: ""; position: absolute; inset: -22px 26px 58px -26px; background: var(--sky); clip-path: polygon(21% 0, 100% 0, 79% 100%, 0 100%); }
+.portrait figcaption { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-weight: 600; }
+.dot { width: 9px; height: 9px; background: var(--good); transform: skewX(-20deg); }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; padding-block: 24px 34px; border-top: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); }
+.facts div { display: flex; align-items: baseline; gap: 11px; } .facts b { font: italic 800 2.7rem/1 var(--f-display); white-space: nowrap; } .facts span { color: var(--muted); font-size: 1rem; line-height: 1.3; }
 
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-bottom: 8px; }
-.facts div { padding: 22px 20px 20px 0; min-width: 0; }
-.facts div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-.facts b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 2.1rem; line-height: 1.05; font-variant-numeric: lining-nums; }
-.facts span { display: block; margin-top: 6px; font-size: .85rem; color: var(--muted); }
+/* sections */
+.sec { padding-block: 104px 0; }
+.margin { margin-bottom: 34px; } .margin .stick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+h2 { font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: .9; }
+.intro { font-size: 1.12rem; color: var(--muted); max-width: 44em; margin: 0 0 30px; }
 
-/* ---------- sections ---------- */
-.sec { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 72px; border-top: 1px solid var(--line); }
-.sec#work { border-top: 0; }
-.margin .stick { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 4px; }
-h2 { font-family: var(--f-display); font-weight: 400; font-size: var(--step-3); line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
-.intro { color: var(--muted); max-width: 42em; margin: 0 0 32px; }
-h3 { font-family: var(--f-display); font-size: 1.6rem; font-weight: 500; letter-spacing: -.01em; margin: 0; line-height: 1.2; }
+/* how it fits together */
+.fit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; }
+.fit a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px 17px; transition: border-color .15s, transform .2s; }
+.fit a:hover { border-color: var(--accent); transform: translateX(4px); }
+.fit b { display: block; font: italic 800 1.65rem/1.05 var(--f-display); text-transform: uppercase; }
+.fit a span { display: block; margin-top: 4px; font-size: .97rem; color: var(--muted); }
+.fit > a:first-child { align-self: end; }
+.fit .say { grid-column: 2 / -1; align-self: end; margin: 0; padding-left: 20px; font-size: 1.22rem; line-height: 1.55; max-width: 40em; }
+.fit .j { display: flex; align-items: center; gap: 10px; min-height: 54px; margin: 0; padding-left: 20px; font-size: .92rem; line-height: 1.25; color: var(--muted); position: relative; }
+.fit .j::before { content: ""; align-self: stretch; width: 2px; background: var(--sky); flex: none; }
+.fit .j::after { content: ""; position: absolute; left: 16px; bottom: 1px; width: 8px; height: 8px; border: solid var(--sky); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fit .j.first { grid-column: 1; } .fit .j.all { display: none; }
+.fit .whole { grid-column: 1 / -1; background: var(--fg); color: var(--bg); border-color: var(--fg); padding: 22px 26px 24px; }
+.fit .whole b { font-size: 2.5rem; } .fit .whole span { color: inherit; opacity: .84; font-size: 1.06rem; }
+.also { margin: 20px 0 0; color: var(--muted); max-width: 46em; } .also a, .links a, .links button { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 48px; }
+.rules h3 { font-size: 1.55rem; line-height: 1.05; margin-bottom: 6px; } .rules p { margin: 0; color: var(--muted); }
 
-/* projects */
-.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.proj { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .2s; }
-.proj:hover { border-color: var(--faint); }
-.proj .shot { display: block; overflow: hidden; border-bottom: 1px solid var(--line); aspect-ratio: 2 / 1; max-width: 100%; background: var(--surface-2); }
-.proj .shot img { width: 100%; height: 100%; object-fit: cover; }
-.proj .body { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px; flex: 1; min-width: 0; }
-.tagline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.ver { font-size: .75rem; color: var(--faint); font-variant-numeric: tabular-nums; }
-.proj p { margin: 0; color: var(--muted); font-size: .95rem; text-wrap: pretty; }
-.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-block: 14px; border-block: 1px solid var(--line); margin-top: auto; }
-.metrics div { min-width: 0; }
-.metrics b { display: block; font-family: var(--f-display); font-weight: 500; font-size: 1.35rem; line-height: 1.2; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-.metrics span { display: block; font-size: .78rem; color: var(--faint); line-height: 1.35; margin-top: 3px; }
-.stack { font-size: .8rem; color: var(--faint); line-height: 1.7; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .875rem; }
-.links a, .links button { color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+/* project picker */
+.pick { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 0 44px; align-items: start; }
+.roster { display: grid; }
+.roster button { text-align: left; border: 0; background: none; cursor: pointer; padding: 7px 14px 8px 0; font: italic 700 1.72rem/1.08 var(--f-display); text-transform: uppercase; color: var(--faint); position: relative; white-space: nowrap; transition: color .15s, padding .22s cubic-bezier(.2,.8,.2,1); }
+.roster button::before { content: ""; position: absolute; inset: 1px 0; background: var(--fg); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 100%, 0 100%); transform: scaleX(0); transform-origin: left; transition: transform .24s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+.roster { isolation: isolate; } .roster button:hover { color: var(--fg); padding-left: 8px; }
+.roster button[aria-selected="true"] { color: var(--bg); padding-left: 16px; } .roster button[aria-selected="true"]::before { transform: none; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 36px 30px; margin-bottom: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.scene { display: block; width: calc(100% + 72px); margin: 0 -36px 24px; height: 190px; flex: 1 1 190px; min-height: 190px; background: linear-gradient(168deg, var(--hero-a), var(--surface-2)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%); }
+html:not(.js) .scene { display: none; }
+.js .panels { display: grid; } .js .proj { margin: 0; grid-area: 1 / 1; min-width: 0; } .js .proj:not(.show) { visibility: hidden; } .proj.show { animation: dash .34s cubic-bezier(.16,.9,.2,1); }
+@keyframes dash { from { opacity: 0; transform: translateX(34px); } }
+.proj .tagline { display: flex; justify-content: space-between; gap: 16px; } .ver { font-size: .9rem; color: var(--faint); }
+.proj h3 { font-size: clamp(2.8rem, 4.6vw, 4rem); line-height: .92; margin: 4px 0 14px; }
+.proj p { margin: 0; max-width: 52em; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.proj .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 22px 0 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+.metrics b { display: block; font: italic 800 clamp(2rem, 3vw, 2.75rem)/1 var(--f-display); white-space: nowrap; } .metrics div:first-child b { color: var(--accent); }
+.to { width: .62em; height: .62em; margin: 0 .14em; vertical-align: .04em; }
+.metrics span { display: block; margin-top: 7px; font-size: .95rem; line-height: 1.35; color: var(--muted); }
+.stack { font-size: .95rem; color: var(--faint); margin-bottom: 18px; } .links { display: flex; flex-wrap: wrap; gap: 8px 26px; } .links button { background: none; border: 0; padding: 0; cursor: pointer; }
 .links a:hover, .links button:hover { text-decoration-color: var(--accent); }
 
-.proj.feature { grid-column: 1 / -1; }
-.proj.feature .body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 44px; padding: 28px 32px 30px; }
-.proj.feature .lead, .proj.feature .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.proj.feature h3 { font-size: 2rem; }
-.proj.feature .metrics { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0; margin-top: 0; border-bottom: 0; }
-.proj.feature .metrics div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 11px; border-bottom: 1px solid var(--line); }
-.proj.feature .metrics span { margin-top: 0; font-size: .84rem; }
-
 /* results */
-.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.chart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; min-width: 0; margin: 0; }
-.chart.wide { grid-column: 1 / -1; }
-.chart .label { margin: 0 0 8px; }
-.chart h4 { margin: 0 0 4px; font-family: var(--f-display); font-size: 1.3rem; font-weight: 500; }
-.chart .sub { margin: 0 0 20px; font-size: .875rem; color: var(--muted); max-width: 54em; }
-.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin: -6px 0 16px; }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.sw.before { border: 2px solid var(--faint); background: var(--surface); }
-.sw.after { background: var(--accent); }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.chart { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 26px 30px 26px; } .chart.wide { grid-column: 1 / -1; }
+.chart .label { margin: 0 0 6px; } .chart h4 { margin: 0 0 6px; font-size: 1.32rem; font-weight: 600; line-height: 1.25; } .chart .sub { margin: 0 0 22px; font-size: 1rem; color: var(--muted); max-width: 54em; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .92rem; color: var(--muted); margin: -6px 0 16px; } .legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; } .sw.before { border: 2px solid var(--faint); } .sw.after { background: var(--accent); }
+.bars { display: grid; gap: 10px; } .bar, .axis { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr) 3.8rem; align-items: center; gap: 12px; } .bar { font-size: .96rem; }
+.bar .lab { color: var(--muted); } .bar .track { position: relative; height: 24px; } .bar .fill { position: absolute; left: 0; top: 5px; bottom: 5px; width: var(--w); background: var(--faint); opacity: .42; }
+.bar.best .fill { background: var(--accent); opacity: 1; } .bar:hover .fill { opacity: 1; } .bar .v { text-align: right; font-variant-numeric: tabular-nums; } .bar.best .lab, .bar.best .v { color: var(--fg); font-weight: 600; }
+.axis { margin-top: 6px; } .axis .ticks { position: relative; height: 18px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--faint); } .axis .ticks span { position: absolute; top: 3px; white-space: nowrap; transform: translateX(-50%); } .axis .ticks span:first-child { transform: none; } .axis .ticks span:last-child { transform: translateX(-100%); }
+.dumb { display: grid; } .drow, .dhead { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 5.4rem 10rem; gap: 14px; align-items: center; } .drow { padding: 9px 0; border-bottom: 1px solid var(--line); } .drow:last-child { border: 0; }
+.drow .lab { overflow-wrap: anywhere; } .drow .track { position: relative; height: 26px; } .drow .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.drow .link { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--sky); left: var(--a); width: calc(var(--b) - var(--a)); } .drow .pt { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%,-50%); } .drow .pt.before { left: var(--a); background: var(--surface); border: 2px solid var(--faint); } .drow .pt.after { left: var(--b); background: var(--accent); }
+.drow .v { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .verdict { font-size: .95rem; color: var(--muted); } .verdict.yes { color: var(--good); font-weight: 600; } .dhead { font-size: .85rem; color: var(--faint); } .dhead .ticks { display: flex; justify-content: space-between; } .dhead .r { text-align: right; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 40px; } .kpi b { display: block; font: italic 800 4.2rem/.9 var(--f-display); color: var(--accent); } .kpi .t { display: block; margin-top: 10px; color: var(--muted); } .kpi .label { display: block; margin-top: 6px; }
 
-.bars { display: grid; gap: 10px; }
-.bar { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.6rem; align-items: center; gap: 12px; font-size: .84rem; }
-.bar .lab { color: var(--muted); }
-.bar .track { position: relative; height: 22px; }
-.bar .fill { position: absolute; left: 0; top: 5px; bottom: 5px; width: var(--w); background: var(--faint); opacity: .45; border-radius: 0 3px 3px 0; transition: opacity .15s; }
-.bar.best .fill { background: var(--accent); opacity: 1; }
-.bar:hover .fill { opacity: 1; }
-.bar .v { text-align: right; font-variant-numeric: tabular-nums; }
-.bar.best .lab, .bar.best .v { color: var(--fg); font-weight: 500; }
-.axis { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.6rem; gap: 12px; margin-top: 6px; }
-.axis .ticks { position: relative; height: 16px; border-top: 1px solid var(--line); font-size: .72rem; color: var(--faint); font-variant-numeric: tabular-nums; }
-.axis .ticks span { white-space: nowrap; position: absolute; top: 3px; transform: translateX(-50%); }
-.axis .ticks span:first-child { transform: none; }
-.axis .ticks span:last-child { transform: translateX(-100%); }
-
-.dumb { display: grid; gap: 4px; }
-.drow, .dhead { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 5.4rem 8.6rem; gap: 14px; align-items: center; }
-.drow { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .86rem; }
-.drow:last-child { border-bottom: 0; }
-.drow .lab { color: var(--fg); overflow-wrap: anywhere; }
-.drow .track { position: relative; height: 26px; }
-.drow .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dotted var(--line); }
-.drow .link { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--accent); left: var(--a); width: calc(var(--b) - var(--a)); }
-.drow .pt { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--surface); }
-.drow .pt.before { left: var(--a); background: var(--surface); border: 2px solid var(--faint); }
-.drow .pt.after { left: var(--b); background: var(--accent); }
-.drow .v { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.verdict { font-size: .8rem; color: var(--muted); }
-.verdict.yes { color: var(--good); font-weight: 500; }
-.dhead { font-size: .72rem; color: var(--faint); }
-.dhead .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
-.dhead .r { text-align: right; }
-
-.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
-.kpi { border-top: 1px solid var(--line); padding-top: 16px; }
-.kpi b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
-.kpi .t { display: block; margin-top: 10px; font-size: .875rem; color: var(--muted); }
-.kpi .label { display: block; margin-top: 8px; }
-
-/* experience */
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.timeline li:first-child { padding-top: 4px; }
-.timeline .when { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.timeline .org { font-family: var(--f-display); font-size: 1.35rem; font-weight: 500; line-height: 1.25; }
-.timeline .role { color: var(--muted); font-size: .92rem; margin-top: 2px; }
-.timeline .dur { font-size: .8rem; color: var(--faint); white-space: nowrap; }
-
-/* publications and education */
-.entry { padding: 20px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 24px; }
-.entry:last-of-type { border-bottom: 0; }
-.entry .meta { font-size: .875rem; color: var(--muted); }
-.entry .ttl { font-family: var(--f-display); font-size: 1.35rem; font-weight: 500; line-height: 1.3; margin: 0 0 4px; text-wrap: balance; }
-.entry p { margin: 0; color: var(--muted); font-size: .92rem; }
-.entry .links { margin-top: 8px; }
-.subhead { margin: 40px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.subhead:first-child { margin-top: 0; }
-
-/* skills */
-.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-.skills h4 { font-family: var(--f-display); font-size: 1.15rem; font-weight: 500; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.skills li { font-size: .92rem; color: var(--muted); }
+/* experience, publications, skills */
+.timeline { list-style: none; margin: 0; padding: 0; } .timeline li { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 20px 0 22px; border-top: 1px solid var(--line); }
+.timeline .when, .timeline .dur, .timeline .role, .entry .meta, .entry p { color: var(--muted); } .timeline .org { font: italic 800 2.5rem/1 var(--f-display); text-transform: uppercase; } .timeline .role { margin-top: 4px; }
+.subhead { font-size: 1.3rem; font-weight: 600; color: var(--fg); margin: 44px 0 14px; } .subhead:first-child { margin-top: 0; }
+.entry { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 24px; padding: 20px 0 22px; border-top: 1px solid var(--line); } .entry .ttl { font-size: 1.32rem; font-weight: 600; line-height: 1.3; margin: 0 0 4px; text-wrap: balance; } .entry p { margin: 0; } .entry .links { margin-top: 8px; overflow-wrap: anywhere; }
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } .skills h4 { font-size: 1.15rem; font-weight: 600; margin: 0 0 12px; padding-bottom: 11px; border-bottom: 2px solid var(--sky); } .skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; color: var(--muted); }
 
 /* contact */
-.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 0 0 22px; }
-.mail { font-family: var(--f-display); font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); user-select: all; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.mail:hover { border-color: var(--accent); }
+.closing { margin-top: 128px; background: linear-gradient(168deg, var(--hero-b) -30%, var(--hero-a) 90%); clip-path: polygon(0 clamp(40px, 7vw, 110px), 100% 0, 100% 100%, 0 100%); padding-top: clamp(30px, 5vw, 80px); }
+.closing .sec { padding-block: 96px 72px; } .closing .intro { color: var(--fg); }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin: 0 0 24px; } .mail { font-size: clamp(1.4rem, 3.7vw, 3.1rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; user-select: all; overflow-wrap: anywhere; } .mail:hover { color: var(--accent); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 22px 34px; color: var(--muted); font-size: .97rem; }
 
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px 40px; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--faint); }
+/* overlays */
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 16px); background: var(--fg); color: var(--bg); padding: 11px 18px; border-radius: 4px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 80; max-width: calc(100vw - 32px); } #toast.show { opacity: 1; transform: translate(-50%, 0); }
+#tip { position: fixed; z-index: 90; pointer-events: none; background: var(--fg); color: var(--bg); font-size: .9rem; line-height: 1.4; padding: 8px 12px; border-radius: 4px; max-width: 270px; opacity: 0; transition: opacity .12s; } #tip.show { opacity: 1; }
+dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-width: calc(100vw - 32px); } dialog::backdrop { background: rgba(8,24,36,.5); } #cmd { width: 540px; margin-top: 12vh; }
+.cmd-box, .lb-box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; } .cmd-box { box-shadow: 0 30px 70px -26px rgba(8,24,36,.5); } .cmd-box input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); font: 400 1.06rem var(--f-body); padding: 16px 18px; outline: none; }
+.cmd-list { list-style: none; margin: 0; padding: 6px; max-height: 380px; overflow-y: auto; } .cmd-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 4px; cursor: pointer; } .cmd-list li span { color: var(--faint); font-size: .86rem; } .cmd-list li.sel { background: var(--accent-soft); }
+#lb { width: min(1100px, calc(100vw - 32px)); } .lb-box img { width: 100%; height: auto; background: #fff; } .lb-cap { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 16px; color: var(--muted); }
 
-/* toast, tooltip */
-#toast {
-  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 16px);
-  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: .875rem; font-weight: 500;
-  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 80; max-width: calc(100vw - 32px);
+@media (max-width: 1000px) {
+  .pick { grid-template-columns: minmax(0, 1fr); gap: 16px; } .roster { display: flex; overflow-x: auto; margin-inline: -28px; padding: 0 28px 6px; scrollbar-width: none; } .roster::-webkit-scrollbar { display: none; }
+  .roster button, .roster button:hover, .roster button[aria-selected="true"] { padding: 8px 20px 9px 14px; flex: none; font-size: 1.45rem; } .js .panels { display: block; } .js .proj:not(.show) { display: none; }
+  .skills, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-#toast.show { opacity: 1; transform: translate(-50%, 0); }
-#tip { position: fixed; z-index: 90; pointer-events: none; background: var(--fg); color: var(--bg); font-size: .78rem; line-height: 1.45; padding: 7px 10px; border-radius: 6px; max-width: 250px; opacity: 0; transition: opacity .12s; }
-#tip.show { opacity: 1; }
-#tip b { font-weight: 600; }
-
-/* menu and lightbox */
-dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-width: calc(100vw - 32px); }
-dialog::backdrop { background: rgba(10,11,14,.45); }
-#cmd { width: 520px; margin-top: 12vh; }
-.cmd-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 24px 60px -24px rgba(0,0,0,.35); overflow: hidden; }
-.cmd-box input { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); font: 400 1rem var(--f-body); padding: 15px 18px; outline: none; }
-.cmd-list { list-style: none; margin: 0; padding: 6px; max-height: 360px; overflow-y: auto; }
-.cmd-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: .92rem; }
-.cmd-list li span { color: var(--faint); font-size: .75rem; }
-.cmd-list li.sel { background: var(--accent-soft); }
-#lb { width: min(1100px, calc(100vw - 32px)); }
-.lb-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.lb-box img { width: 100%; height: auto; background: #fff; }
-.lb-cap { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 16px; font-size: .875rem; color: var(--muted); }
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-
-/* ---------- responsive ---------- */
-@media (max-width: 960px) {
-  .sec { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 56px; }
-  .margin .stick { position: static; }
-  .proj.feature .body { grid-template-columns: minmax(0, 1fr); }
-  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-@media (max-width: 820px) {
-  .nav { display: none; }
-  .tools { margin-left: auto; }
-  .menu-btn { display: inline-flex; }
-}
+@media (max-width: 820px) { .nav { display: none; } .tools { margin-left: auto; } .menu-btn { display: inline-flex; } }
 @media (max-width: 720px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 44px 40px; }
-  .portrait { order: -1; width: auto; display: flex; align-items: center; gap: 16px; }
-  .portrait img { width: 88px; height: 104px; }
-  .portrait figcaption { margin-top: 0; }
-  .work, .charts { grid-template-columns: minmax(0, 1fr); }
-  .kpis { grid-template-columns: minmax(0, 1fr); }
-  .timeline li, .entry { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
-  .timeline .when, .entry .meta, .entry > div { grid-column: 1 / -1; }
-  .proj.feature .body, .proj .body { padding: 20px; }
-  .drow, .dhead { grid-template-columns: minmax(0, 1fr) 5.2rem; gap: 6px 12px; }
-  .drow .lab { grid-column: 1 / -1; }
-  .drow .verdict { display: none; }
-  .dhead > :first-child, .dhead .vh { display: none; }
-  .bar, .axis { grid-template-columns: 6rem minmax(0, 1fr) 3.2rem; gap: 10px; }
+  .wrap { padding-inline: 22px; } .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 30px 40px; gap: 30px; } h1 { font-size: clamp(5rem, 28vw, 9rem); margin-bottom: 24px; } .title { font-size: 1.35rem; } .lede { font-size: 1.08rem; }
+  .portrait { justify-self: start; width: 74%; margin-left: 24px; } .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .facts { gap: 18px 20px; } .facts div { display: block; } .facts b { font-size: 2.3rem; } .facts span { display: block; margin-top: 3px; }
+  .sec { padding-top: 76px; } .fit { grid-template-columns: minmax(0, 1fr); } .fit .say { grid-column: 1; order: -1; padding: 0 0 26px; font-size: 1.12rem; } .fit > * { order: var(--o, 0); }
+  .fit .j:not(.first):not(.all) { min-height: 0; padding: 7px 0 14px 18px; } .fit .j:not(.first):not(.all)::before, .fit .j:not(.first):not(.all)::after { content: none; } .fit .j.all { display: flex; color: var(--fg); }
+  .rules, .charts, .kpis { grid-template-columns: minmax(0, 1fr); gap: 22px; } .roster { margin-inline: -22px; padding-inline: 22px; } .proj { padding: 0 22px 26px; } .scene { width: calc(100% + 44px); margin-inline: -22px; flex: none; height: 180px; min-height: 0; } .title { text-wrap: balance; } .portrait { margin-top: 22px; } .proj .metrics { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .chart { padding: 22px 20px; } .timeline li, .entry { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; } .timeline .when, .entry .meta, .entry > div { grid-column: 1 / -1; }
+  .drow, .dhead { grid-template-columns: minmax(0, 1fr) 5.4rem; gap: 4px 12px; } .drow .lab { grid-column: 1 / -1; } .drow .verdict, .dhead > :first-child, .dhead .vh { display: none; } .bar, .axis { grid-template-columns: 6.6rem minmax(0, 1fr) 3.4rem; gap: 10px; }
 }
-@media (max-width: 460px) {
-  .skills { grid-template-columns: minmax(0, 1fr); }
-  .metrics b { font-size: 1.15rem; }
-  .ctas .btn { flex: 1 1 auto; justify-content: center; }
-  .facts b { font-size: 1.7rem; }
-}
-
-/* ---------- marbled ink: one living background behind the whole page ----------
-   The marble is a greyscale map, inked by a small WebGL shader that lets it flow, drift with the
-   scroll and part around the cursor. Navy ink by default; the light theme inks it on ivory paper.
-   Without WebGL (or before it loads) the same marble shows as a still image. */
-:root[data-theme="dark"] {
-  --bg: #080D19; --surface: rgba(11,18,35,.90); --surface-2: #14203C; --line: rgba(190,208,245,.20);
-  --fg: #F3F1EA; --muted: #C3CCDE; --faint: #A3AFC8; --accent: #C9D8F6;
-  --accent-soft: rgba(201,216,246,.12); --on-accent: #0A1122; --good: #7FD3A3; --veil: 8,13,25;
-}
-:root[data-theme="light"] {
-  --bg: #F8F7F3; --surface: rgba(255,255,255,.93); --line: rgba(30,58,110,.20);
-  --muted: #414753; --faint: #5F6672; --veil: 248,247,243;
-}
-body { background: transparent; } html { background: var(--bg); }
-.marble { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: var(--bg); }
-.marble i { position: absolute; inset: 0; background: url("assets/marble-navy.webp") center / cover; }
-:root[data-theme="light"] .marble i { filter: invert(1) hue-rotate(180deg); }
-.marble canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
-.marble canvas.live { opacity: 1; }
-.marble::after { content: ""; position: absolute; inset: 0; background: rgb(var(--veil)); opacity: var(--dim, 0); }
-
-.stage { position: relative; isolation: isolate; margin-top: -61px; padding-top: 61px; }
-.stage .hero { min-height: min(720px, calc(100svh - 190px)); align-items: center; padding-block: 88px 72px; }
-.stage .hero > div { position: relative; }
-.stage .hero > div::before {
-  content: ""; position: absolute; z-index: -1; inset: -90px -110px -90px -150px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(var(--veil),.90) 50%, rgba(var(--veil),.70) 76%, transparent);
-}
-.stage h1 { font-size: clamp(3.4rem, 1.6rem + 6.6vw, 7.2rem); line-height: .92; letter-spacing: -.035em; margin-bottom: 20px; }
-.stage .eyebrow { display: inline-block; color: var(--fg); background: rgba(var(--veil),.88); padding: 5px 11px; margin-left: -1px; border: 1px solid var(--line); border-radius: 99px; }
-.stage .title { color: var(--accent); font-size: clamp(1.4rem, 1.1rem + .9vw, 1.85rem); }
-.stage .lede { max-width: 34em; color: var(--fg); }
-.stage .portrait { width: 248px; background: #FBFBFA; padding: 10px 10px 0; border-radius: 3px; box-shadow: 0 30px 70px -24px rgba(0,0,0,.8); }
-.stage .portrait img { width: 100%; height: 276px; border: 0; border-radius: 1px; }
-.stage .portrait figcaption { margin: 0; padding: 12px 2px 13px; color: #3E434C; }
-.stage .portrait .dot { background: #2F7A4D; }
-.stage .facts { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(var(--veil),.80); }
-.stage .facts div { padding: 24px 24px 24px; }
-.stage .facts b { font-size: 2.5rem; }
-.stage .facts span { color: var(--muted); }
-
-.top { transition: background .3s, border-color .3s; }
-.top:not(.moved) { background: linear-gradient(rgba(var(--veil),.94), rgba(var(--veil),.74) 65%, transparent); border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.top:not(.moved) .nav a { color: var(--fg); }
-.top .icon-btn { background: rgba(var(--veil),.45); }
-.sec#work { padding-top: 88px; }
-
-.closing .sec { padding-block: 104px 88px; }
-.closing h2 { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); }
-.closing .mail { font-size: clamp(1.35rem, .9rem + 2vw, 2.5rem); }
-.closing footer .wrap span { color: var(--muted); }
-
-.proj, .chart { transition: border-color .2s, box-shadow .3s, transform .3s; }
-.proj:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -28px rgba(0,0,0,.7); }
-@media (max-width: 960px) {
-  .stage .hero > div::before { inset: -40px -24px; background: rgba(var(--veil),.62); -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
-  .stage .facts div:nth-child(3) { padding-left: 24px; }
-}
-@media (max-width: 720px) {
-  .stage .hero { min-height: 0; padding-block: 40px 44px; }
-  .stage .portrait { width: 148px; display: block; }
-  .stage .portrait img { height: 144px; }
-  .stage .portrait figcaption { padding: 9px 0 10px; font-size: .74rem; gap: 6px; white-space: nowrap; }
-  .stage .facts b { font-size: 1.9rem; }
-  .stage .facts div, .stage .facts div:nth-child(3) { padding: 18px; }
-  .closing .sec { padding-block: 64px 48px; }
-}
-@media (prefers-reduced-motion: reduce) { .proj:hover { transform: none; } }
-
-/* how the projects fit together */
-.sec#system { border-top: 0; padding-top: 88px; padding-bottom: 0; }
-.fit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; }
-.fit a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 15px; transition: border-color .2s; }
-.fit a:hover { border-color: var(--accent); }
-.fit b { display: block; font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; line-height: 1.25; }
-.fit a span { display: block; margin-top: 3px; font-size: .82rem; line-height: 1.45; color: var(--muted); }
-.fit .say { grid-column: 2 / -1; align-self: center; margin: 0; padding-left: 14px; font-size: 1.125rem; line-height: 1.65; color: var(--fg); }
-.fit .j { display: flex; align-items: center; gap: 9px; min-height: 46px; margin: 0; padding-left: 17px; font-size: .78rem; line-height: 1.3; color: var(--muted); position: relative; }
-.fit .j::before { content: ""; align-self: stretch; width: 1px; background: var(--accent); flex: none; }
-.fit .j::after { content: ""; position: absolute; left: 14px; bottom: 0; width: 7px; height: 7px; border: solid var(--accent); border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.fit .j.first { grid-column: 1; }
-.fit .j.all { display: none; }
-.fit > a:first-child { align-self: end; }
-.fit .whole { grid-column: 1 / -1; border-color: var(--accent); padding: 18px 20px 19px; }
-.fit .whole b { font-size: 1.6rem; } .fit .whole span { font-size: .92rem; }
-.also { margin: 18px 0 0; font-size: .92rem; color: var(--muted); max-width: 46em; }
-.also a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
-.rules h3 { font-size: 1.2rem; margin: 0 0 6px; } .rules p { margin: 0; font-size: .92rem; color: var(--muted); }
-@media (max-width: 720px) {
-  .fit { grid-template-columns: minmax(0, 1fr); }
-  .fit .say { grid-column: 1; order: -1; padding: 0 0 24px; }
-  .fit > * { order: var(--o, 0); }
-  .fit .j:not(.first):not(.all) { min-height: 0; padding: 7px 0 14px 17px; }
-  .fit .j:not(.first):not(.all)::before, .fit .j:not(.first):not(.all)::after { content: none; }
-  .fit .j.all { display: flex; color: var(--fg); }
-  .rules { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-}
+@media (max-width: 420px) { .skills { gap: 26px 20px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -442,8 +200,6 @@ body { background: transparent; } html { background: var(--bg); }
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
-
-<div class="marble" aria-hidden="true"><i></i><canvas id="marble"></canvas></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -465,11 +221,11 @@ body { background: transparent; } html { background: var(--bg); }
 
 <main>
   <div class="stage">
+  <canvas id="wind" aria-hidden="true"></canvas>
   <section class="wrap hero" id="hero">
     <div>
-      <p class="label eyebrow">Washington, DC</p>
-      <h1>Enoch Nemili</h1>
-      <p class="title">Software Engineer</p>
+      <h1 aria-label="Enoch Nemili"><span class="slash" data-t="Enoch" aria-hidden="true">Enoch</span><span class="slash" data-t="Nemili" aria-hidden="true">Nemili</span></h1>
+      <p class="title">Software Engineer in Washington, DC</p>
       <p class="lede">I'm a software engineer with <strong>more than three years</strong> of industry experience, now finishing a Master's in Computer Science at <strong>George Washington University</strong> (December 2027). I work on the parts of AI systems that decide whether they can be trusted: keeping them safe, testing them properly, and running them without wasting money.</p>
       <div class="ctas">
         <a class="btn primary" href="#work">View projects</a>
@@ -480,7 +236,7 @@ body { background: transparent; } html { background: var(--bg); }
       </div>
     </div>
     <figure class="portrait">
-      <img src="assets/photo.jpg" alt="Portrait of Enoch Nemili" width="200" height="240">
+      <div class="frame"><img src="assets/photo.jpg" alt="Portrait of Enoch Nemili" width="200" height="240"></div>
       <figcaption><span class="dot"></span>Seeking internships</figcaption>
     </figure>
   </section>
@@ -525,246 +281,201 @@ body { background: transparent; } html { background: var(--bg); }
   <section class="wrap sec" id="work">
     <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eleven projects</span></div></div>
     <div>
-      <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements.</p>
-      <div class="work">
-        <article class="proj feature" id="p-harborline">
-          <a class="shot" href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener"><img src="assets/harborline-assist.png" alt="Harborline Assist: four projects wired into one AI platform service" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">AI platform · Guardrails · LLM gateway · Evaluation</span><span class="ver">v0.1.0</span></div>
-              <h3><a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Harborline Assist</a></h3>
-              <p>My capstone: the bank support agent from Dispute Agent, wrapped in everything it needs to face real customers. Every message, every piece of data the agent looks up, and every reply goes through safety checks; every AI call goes through one gateway that tracks cost; refunds wait for a person to approve; and an automatic test gate blocks any release that makes security or privacy worse. Putting the pieces together revealed that my guardrails still let a planted instruction through, so data from the bank now gets a stricter check. Tested on the same 34 conversations with and without this layer, no customer personal data reached the AI, and nothing legitimate was filtered out. Overall success rose only slightly, because the small model still often forgets to file the dispute.</p>
+      <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
+      <div class="pick">
+        <div class="roster" role="tablist" aria-label="Projects" aria-orientation="vertical">
+          <button type="button" role="tab" id="t-harborline" aria-controls="p-harborline" aria-selected="true" tabindex="0">Harborline Assist</button>
+          <button type="button" role="tab" id="t-dispute" aria-controls="p-dispute" aria-selected="false" tabindex="-1">Dispute Agent</button>
+          <button type="button" role="tab" id="t-redteam" aria-controls="p-redteam" aria-selected="false" tabindex="-1">Red Team Lab</button>
+          <button type="button" role="tab" id="t-gateway" aria-controls="p-gateway" aria-selected="false" tabindex="-1">LLM Gateway</button>
+          <button type="button" role="tab" id="t-evalforge" aria-controls="p-evalforge" aria-selected="false" tabindex="-1">EvalForge</button>
+          <button type="button" role="tab" id="t-aegis" aria-controls="p-aegis" aria-selected="false" tabindex="-1">Aegis AI</button>
+          <button type="button" role="tab" id="t-skillbench" aria-controls="p-skillbench" aria-selected="false" tabindex="-1">skillbench</button>
+          <button type="button" role="tab" id="t-papermind" aria-controls="p-papermind" aria-selected="false" tabindex="-1">PaperMind</button>
+          <button type="button" role="tab" id="t-sentryeye" aria-controls="p-sentryeye" aria-selected="false" tabindex="-1">SentryEye</button>
+          <button type="button" role="tab" id="t-recsys" aria-controls="p-recsys" aria-selected="false" tabindex="-1">E-Commerce RecSys</button>
+          <button type="button" role="tab" id="t-codeagent" aria-controls="p-codeagent" aria-selected="false" tabindex="-1">CodeAgent</button>
+        </div>
+        <div class="panels">
+          <article class="proj show" id="p-harborline" role="tabpanel" aria-labelledby="t-harborline">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">AI platform · Guardrails · LLM gateway · Evaluation</span><span class="ver">v0.1.0</span></div>
+            <h3>Harborline Assist</h3>
+            <p>My capstone: the bank support agent from Dispute Agent, wrapped in everything it needs to face real customers. Every message, every piece of data the agent looks up, and every reply goes through safety checks; every AI call goes through one gateway that tracks cost; refunds wait for a person to approve; and an automatic test gate blocks any release that makes security or privacy worse. Putting the pieces together revealed that my guardrails still let a planted instruction through, so data from the bank now gets a stricter check. Tested on the same 34 conversations with and without this layer, no customer personal data reached the AI, and nothing legitimate was filtered out. Overall success rose only slightly, because the small model still often forgets to file the dispute.</p>
+            <div class="metrics">
+            <div><b>4 <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 0</b><span>items of customer personal data that reached the model</span></div>
+            <div><b>6 / 6</b><span>tool-result removals were the poisoned memo; nothing legitimate removed</span></div>
+            <div><b>62% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 68%</b><span>task success, agent alone vs platform, no regressions</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>4 → 0</b><span>items of customer personal data that reached the model</span></div>
-                <div><b>6 / 6</b><span>tool-result removals were the poisoned memo; nothing legitimate removed</span></div>
-                <div><b>62% → 68%</b><span>task success, agent alone vs platform, no regressions</span></div>
-              </div>
-              <div class="stack">Python · FastAPI · Ollama · Aegis · LLM Gateway · EvalForge · GitHub Actions</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Website</a>
-                <a href="https://github.com/Enoch-Nemili/harborline-assist" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · FastAPI · Ollama · Aegis · LLM Gateway · EvalForge · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Website</a>
+            <a href="https://github.com/Enoch-Nemili/harborline-assist" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-skillbench">
-          <a class="shot" href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener"><img src="assets/skillbench.png" alt="skillbench: Agent Skills that come with evidence" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">Agent Skills · LLM evaluation</span><span class="ver">v1.0.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener">skillbench</a></h3>
-              <p>“Skills” are instruction packs that tell an AI agent how to do a specific job. This project asks a simple question: do they actually help? The same AI does each task with and without the skill, and the debugging tasks are graded by running the code it writes. With the debugging skill, it wrote a proper failing test every time, compared with never without it. Two of the four skills didn't clear the bar I set before testing, and I report those too.</p>
+          </article>
+          <article class="proj" id="p-dispute" role="tabpanel" aria-labelledby="t-dispute">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">AI agents · Tool calling · Human in the loop</span><span class="ver">v0.1.0</span></div>
+            <h3>Dispute Agent</h3>
+            <p>An AI agent that handles card disputes for a fictional bank. The agent can look things up and ask for a refund, but bank rules are enforced in code, and every refund waits for a person to approve it. Four rounds of testing caught the AI telling customers things had happened when they hadn't, obeying an instruction hidden in a transaction note (the code blocked it), and disputing the wrong charge because it copied an example from my own instructions. Each problem became something I now measure, and in 240 test conversations, no money ever moved without a person's approval.</p>
+            <div class="metrics">
+            <div><b>0 / 240</b><span>agent conversations that moved money without a human</span></div>
+            <div><b>33% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 70%</b><span>task success: do-nothing baseline vs best agent (qwen2.5:7b)</span></div>
+            <div><b>8 <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 0</b><span>disputes on the wrong charge after fixing the tool description</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>0/6 to 6/6</b><span>debugging tasks passed with repro-before-fix</span></div>
-                <div><b>93%</b><span>routing accuracy on the hard set (baseline 37%)</span></div>
-                <div><b>162</b><span>tests in CI</span></div>
-              </div>
-              <div class="stack">Python · Agent Skills · Gemini API · Ollama · pytest · GitHub Actions</div>
-              <div class="links">
-                <a href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener">Source code</a>
-                <a href="https://enoch-nemili.github.io/skillbench/" target="_blank" rel="noopener">Website</a>
-              </div>
+            <div class="stack">Python · Ollama tool calling · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/dispute-agent/" target="_blank" rel="noopener">Website</a>
+            <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-aegis">
-          <a class="shot" href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener"><img src="assets/aegis.png" alt="Aegis AI: a prompt-injection attack hidden in base64, blocked at the second guardrail" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">LLM guardrails · AI safety</span><span class="ver">v1.0.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Aegis AI</a></h3>
-              <p>Guardrails for AI apps: six checks that screen every message going into a model and every answer coming out, looking for personal data, hidden instructions, toxic language and made-up facts. Testing many users at once uncovered a bug where one user's Social Security number could slip through unredacted in someone else's request; I redesigned the checks so that can't happen. Attacking it later with Red Team Lab showed what it was missing, and those holes are now fixed.</p>
+          </article>
+          <article class="proj" id="p-redteam" role="tabpanel" aria-labelledby="t-redteam">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">AI safety · Red-teaming · Evaluation</span><span class="ver">v0.1.0</span></div>
+            <h3>Red Team Lab</h3>
+            <p>I attacked my own guardrails, Aegis, with 207 tricks: polite rewordings, role-play, foreign languages, messages disguised in code-like spellings, attacks hidden inside documents, and personal data written in unusual ways. It turned out Aegis never checked documents at all, and most disguises walked straight past it. After the fixes, attacks getting through fell from 79% to 4%, with no normal requests blocked by mistake, and an automatic check fails any change that reopens a hole. The few attacks that still get through show where simple rules stop working.</p>
+            <div class="metrics">
+            <div><b>79% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 4%</b><span>attacks getting past the guardrails (held-out: 78% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 8%)</span></div>
+            <div><b>100% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 0%</b><span>indirect prompt injection via retrieved documents</span></div>
+            <div><b>9% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 0%</b><span>false positives on normal requests</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>6</b><span>guardrails in one fail-fast pipeline</span></div>
-                <div><b>79% → 4%</b><span>attacks getting through after red-team hardening</span></div>
-                <div><b>0 servers</b><span>the demo runs the package in the browser via Pyodide</span></div>
-              </div>
-              <div class="stack">Python · FastAPI · Pydantic · pytest · Docker · Pyodide · GitHub Actions</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
-                <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · Aegis · pytest · GitHub Actions (regression gate)</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/redteam-lab/" target="_blank" rel="noopener">Website</a>
+            <a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-dispute">
-          <a class="shot" href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener"><img src="assets/dispute-agent.png?v=2" alt="Dispute Agent: no money moved without a human in 240 evaluated conversations" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">AI agents · Tool calling · Human in the loop</span><span class="ver">v0.1.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Dispute Agent</a></h3>
-              <p>An AI agent that handles card disputes for a fictional bank. The agent can look things up and ask for a refund, but bank rules are enforced in code, and every refund waits for a person to approve it. Four rounds of testing caught the AI telling customers things had happened when they hadn't, obeying an instruction hidden in a transaction note (the code blocked it), and disputing the wrong charge because it copied an example from my own instructions. Each problem became something I now measure, and in 240 test conversations, no money ever moved without a person's approval.</p>
+          </article>
+          <article class="proj" id="p-gateway" role="tabpanel" aria-labelledby="t-gateway">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">LLM platform · Routing · Caching</span><span class="ver">v0.1.0</span></div>
+            <h3>LLM Gateway</h3>
+            <p>One front door for many AI models, like the internal platforms companies run. It sends easy questions to a small, cheap model and hard ones to a bigger one, remembers answers to repeated questions, and gives each team a budget and live usage charts. On a test workload it cut cost in half and total time by 44%, with every answer still correct. The first test also caught the big model quietly timing out under load, so reports now show which model actually answered, not just which one was chosen.</p>
+            <div class="metrics">
+            <div><b>−50%</b><span>notional cost with routing + cache, every answer still passing its check</span></div>
+            <div><b>0 / 8</b><span>look-alike prompts wrongly served from cache (86% of repeats and paraphrases hit)</span></div>
+            <div><b>35</b><span>tests at 99% coverage</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>0 / 240</b><span>agent conversations that moved money without a human</span></div>
-                <div><b>33% → 70%</b><span>task success: do-nothing baseline vs best agent (qwen2.5:7b)</span></div>
-                <div><b>8 → 0</b><span>disputes on the wrong charge after fixing the tool description</span></div>
-              </div>
-              <div class="stack">Python · Ollama tool calling · pytest · GitHub Actions</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/dispute-agent/" target="_blank" rel="noopener">Website</a>
-                <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · FastAPI · Ollama · Prometheus · NumPy · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/llm-gateway/" target="_blank" rel="noopener">Website</a>
+            <a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-redteam">
-          <a class="shot" href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener"><img src="assets/redteam-lab.png?v=2" alt="Red Team Lab: attacks getting past the Aegis guardrails fell from 79% to 4%" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">AI safety · Red-teaming · Evaluation</span><span class="ver">v0.1.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Red Team Lab</a></h3>
-              <p>I attacked my own guardrails, Aegis, with 207 tricks: polite rewordings, role-play, foreign languages, messages disguised in code-like spellings, attacks hidden inside documents, and personal data written in unusual ways. It turned out Aegis never checked documents at all, and most disguises walked straight past it. After the fixes, attacks getting through fell from 79% to 4%, with no normal requests blocked by mistake, and an automatic check fails any change that reopens a hole. The few attacks that still get through show where simple rules stop working.</p>
+          </article>
+          <article class="proj" id="p-evalforge" role="tabpanel" aria-labelledby="t-evalforge">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">LLM evaluation · LLM-as-judge</span><span class="ver">v0.1.0</span></div>
+            <h3>EvalForge</h3>
+            <p>Automated testing for AI apps: before a new prompt or model ships, it runs a set of test questions and blocks the release if answers get worse, the same way unit tests protect normal code. Using it on a bank support assistant showed that the tester needs testing too: one “failure” was actually my checker missing a safe way of saying no. It also showed that the AI used as a judge changes its mind 45% of the time when two answers simply swap places, so EvalForge doesn't rely on side-by-side comparisons.</p>
+            <div class="metrics">
+            <div><b>82% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 89%</b><span>pass rate on 28 cases, 0 critical failures (CI −7 to +21 pts)</span></div>
+            <div><b>55%</b><span>judge consistency when answer order swaps, so the gate avoids side-by-side comparisons</span></div>
+            <div><b>59</b><span>tests at 98% coverage</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>79% → 4%</b><span>attacks getting past the guardrails (held-out: 78% → 8%)</span></div>
-                <div><b>100% → 0%</b><span>indirect prompt injection via retrieved documents</span></div>
-                <div><b>9% → 0%</b><span>false positives on normal requests</span></div>
-              </div>
-              <div class="stack">Python · Aegis · pytest · GitHub Actions (regression gate)</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/redteam-lab/" target="_blank" rel="noopener">Website</a>
-                <a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · Ollama · LLM-as-judge · Click · Pydantic · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/evalforge/" target="_blank" rel="noopener">Live report</a>
+            <a href="https://github.com/Enoch-Nemili/evalforge" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-evalforge">
-          <a class="shot" href="https://enoch-nemili.github.io/evalforge/" target="_blank" rel="noopener"><img src="assets/evalforge.png?v=2" alt="EvalForge report: the release gate passed, comparing two prompts for a bank support assistant" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">LLM evaluation · LLM-as-judge</span><span class="ver">v0.1.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/evalforge" target="_blank" rel="noopener">EvalForge</a></h3>
-              <p>Automated testing for AI apps: before a new prompt or model ships, it runs a set of test questions and blocks the release if answers get worse, the same way unit tests protect normal code. Using it on a bank support assistant showed that the tester needs testing too: one “failure” was actually my checker missing a safe way of saying no. It also showed that the AI used as a judge changes its mind 45% of the time when two answers simply swap places, so EvalForge doesn't rely on side-by-side comparisons.</p>
+          </article>
+          <article class="proj" id="p-aegis" role="tabpanel" aria-labelledby="t-aegis">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">LLM guardrails · AI safety</span><span class="ver">v1.0.0</span></div>
+            <h3>Aegis AI</h3>
+            <p>Guardrails for AI apps: six checks that screen every message going into a model and every answer coming out, looking for personal data, hidden instructions, toxic language and made-up facts. Testing many users at once uncovered a bug where one user's Social Security number could slip through unredacted in someone else's request; I redesigned the checks so that can't happen. Attacking it later with Red Team Lab showed what it was missing, and those holes are now fixed.</p>
+            <div class="metrics">
+            <div><b>6</b><span>guardrails in one fail-fast pipeline</span></div>
+            <div><b>79% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 4%</b><span>attacks getting through after red-team hardening</span></div>
+            <div><b>0 servers</b><span>the demo runs the package in the browser via Pyodide</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>82% → 89%</b><span>pass rate on 28 cases, 0 critical failures (CI −7 to +21 pts)</span></div>
-                <div><b>55%</b><span>judge consistency when answer order swaps, so the gate avoids side-by-side comparisons</span></div>
-                <div><b>59</b><span>tests at 98% coverage</span></div>
-              </div>
-              <div class="stack">Python · Ollama · LLM-as-judge · Click · Pydantic · pytest · GitHub Actions</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/evalforge/" target="_blank" rel="noopener">Live report</a>
-                <a href="https://github.com/Enoch-Nemili/evalforge" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · FastAPI · Pydantic · pytest · Docker · Pyodide · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj feature" id="p-gateway">
-          <a class="shot" href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener"><img src="assets/llm-gateway.png?v=2" alt="LLM Gateway: routing and a semantic cache cut notional cost 50% with no wrong cache hits" width="1280" height="640"></a>
-          <div class="body">
-            <div class="lead">
-              <div class="tagline"><span class="label">LLM platform · Routing · Caching</span><span class="ver">v0.1.0</span></div>
-              <h3><a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">LLM Gateway</a></h3>
-              <p>One front door for many AI models, like the internal platforms companies run. It sends easy questions to a small, cheap model and hard ones to a bigger one, remembers answers to repeated questions, and gives each team a budget and live usage charts. On a test workload it cut cost in half and total time by 44%, with every answer still correct. The first test also caught the big model quietly timing out under load, so reports now show which model actually answered, not just which one was chosen.</p>
+          </article>
+          <article class="proj" id="p-skillbench" role="tabpanel" aria-labelledby="t-skillbench">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Agent Skills · LLM evaluation</span><span class="ver">v1.0.0</span></div>
+            <h3>skillbench</h3>
+            <p>“Skills” are instruction packs that tell an AI agent how to do a specific job. This project asks a simple question: do they actually help? The same AI does each task with and without the skill, and the debugging tasks are graded by running the code it writes. With the debugging skill, it wrote a proper failing test every time, compared with never without it. Two of the four skills didn't clear the bar I set before testing, and I report those too.</p>
+            <div class="metrics">
+            <div><b>0/6 to 6/6</b><span>debugging tasks passed with repro-before-fix</span></div>
+            <div><b>93%</b><span>routing accuracy on the hard set (baseline 37%)</span></div>
+            <div><b>162</b><span>tests in CI</span></div>
             </div>
-            <div class="side">
-              <div class="metrics">
-                <div><b>−50%</b><span>notional cost with routing + cache, every answer still passing its check</span></div>
-                <div><b>0 / 8</b><span>look-alike prompts wrongly served from cache (86% of repeats and paraphrases hit)</span></div>
-                <div><b>35</b><span>tests at 99% coverage</span></div>
-              </div>
-              <div class="stack">Python · FastAPI · Ollama · Prometheus · NumPy · pytest · GitHub Actions</div>
-              <div class="links">
-                <a href="https://enoch-nemili.github.io/llm-gateway/" target="_blank" rel="noopener">Website</a>
-                <a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">Source code</a>
-              </div>
+            <div class="stack">Python · Agent Skills · Gemini API · Ollama · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener">Source code</a>
+            <a href="https://enoch-nemili.github.io/skillbench/" target="_blank" rel="noopener">Website</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj" id="p-papermind">
-          <a class="shot" href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener"><img src="assets/papermind.png" alt="PaperMind: a searchable, citable library of research papers for AI assistants" width="1280" height="640"></a>
-          <div class="body">
+          </article>
+          <article class="proj" id="p-papermind" role="tabpanel" aria-labelledby="t-papermind">
+            <canvas class="scene" aria-hidden="true"></canvas>
             <div class="tagline"><span class="label">MCP server · RAG</span><span class="ver">v1.0.1</span></div>
-            <h3><a href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener">PaperMind</a></h3>
+            <h3>PaperMind</h3>
             <p>Gives AI assistants like Claude a research library they can search and cite. It combines meaning-based search with keyword search, and I tuned the mix on 36 questions with known answers: the right paper shows up in the top 5 results 97% of the time. It's ready to deploy, with login tokens and a Docker image, and testing caught two bugs that would have hit production.</p>
             <div class="metrics">
-              <div><b>0.841</b><span>MRR on 36 labeled questions</span></div>
-              <div><b>97%</b><span>recall@5</span></div>
-              <div><b>59</b><span>tests in CI</span></div>
+            <div><b>0.841</b><span>MRR on 36 labeled questions</span></div>
+            <div><b>97%</b><span>recall@5</span></div>
+            <div><b>59</b><span>tests in CI</span></div>
             </div>
             <div class="stack">Python · MCP · pgvector · Postgres FTS · Docker · GitHub Actions</div>
             <div class="links">
-              <a href="https://enoch-nemili.github.io/papermind/" target="_blank" rel="noopener">Live demo</a>
-              <a href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener">Source code</a>
-              <button type="button" data-lb="assets/papermind-demo.gif" data-cap="PaperMind answering with citations from the paper library.">Watch the demo</button>
+            <a href="https://enoch-nemili.github.io/papermind/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener">Source code</a>
+            <button type="button" data-lb="assets/papermind-demo.gif" data-cap="PaperMind answering with citations from the paper library.">Watch the demo</button>
             </div>
-          </div>
-        </article>
-
-        <article class="proj" id="p-sentryeye">
-          <a class="shot" href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener"><img src="assets/sentryeye.png" alt="SentryEye: traffic-accident detection from CCTV" width="1280" height="640"></a>
-          <div class="body">
+          </article>
+          <article class="proj" id="p-sentryeye" role="tabpanel" aria-labelledby="t-sentryeye">
+            <canvas class="scene" aria-hidden="true"></canvas>
             <div class="tagline"><span class="label">Computer vision · Vision-LLM</span><span class="ver">v1.0.0</span></div>
-            <h3><a href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener">SentryEye</a></h3>
+            <h3>SentryEye</h3>
             <p>Spots traffic accidents in CCTV video without paying an expensive AI to watch every frame. Cheap, fast models track cars on every frame, and only when something looks wrong does a vision AI step in to write an incident report. That cuts expensive AI calls by about 99%. Tested on real accident footage.</p>
             <div class="metrics">
-              <div><b>~0.1%</b><span>of frames reach the vision-LLM</span></div>
-              <div><b>81%</b><span>gate recall on 32 real videos</span></div>
-              <div><b>0.98</b><span>verifier confidence on a real crash</span></div>
+            <div><b>~0.1%</b><span>of frames reach the vision-LLM</span></div>
+            <div><b>81%</b><span>gate recall on 32 real videos</span></div>
+            <div><b>0.98</b><span>verifier confidence on a real crash</span></div>
             </div>
             <div class="stack">PyTorch · YOLOv11 · ByteTrack · Gemini / Ollama · Pydantic</div>
             <div class="links">
-              <a href="https://enoch-nemili.github.io/sentryeye/" target="_blank" rel="noopener">Live demo</a>
-              <a href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener">Source code</a>
-              <button type="button" data-lb="assets/sentryeye-gate.png" data-cap="Accident and normal videos overlap, so a learned gate gives a tunable recall curve instead of a single fixed point.">View results chart</button>
+            <a href="https://enoch-nemili.github.io/sentryeye/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener">Source code</a>
+            <button type="button" data-lb="assets/sentryeye-gate.png" data-cap="Accident and normal videos overlap, so a learned gate gives a tunable recall curve instead of a single fixed point.">View results chart</button>
             </div>
-          </div>
-        </article>
-
-        <article class="proj" id="p-recsys">
-          <a class="shot" href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener"><img src="assets/recsys.png" alt="E-Commerce RecSys: from raw clickstream events to a load-tested serving API" width="1280" height="640"></a>
-          <div class="body">
+          </article>
+          <article class="proj" id="p-recsys" role="tabpanel" aria-labelledby="t-recsys">
+            <canvas class="scene" aria-hidden="true"></canvas>
             <div class="tagline"><span class="label">Recommender · Data infrastructure</span><span class="ver">v1.0.0</span></div>
-            <h3><a href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener">E-Commerce RecSys</a></h3>
+            <h3>E-Commerce RecSys</h3>
             <p>A complete product-recommendation system built on 5 million real shopping clicks, from raw data to a live API. It learns from past behavior without peeking at the future, ranks products with a trained model, and answers in about 12 milliseconds even for the slowest requests. Built with Spark, LightGBM, Java, Redis and Kafka, with monitoring dashboards.</p>
             <div class="metrics">
-              <div><b>0.954</b><span>ranker AUC</span></div>
-              <div><b>12 ms</b><span>p95 latency on /recommend</span></div>
-              <div><b>~90</b><span>requests per second, 0 failures</span></div>
+            <div><b>0.954</b><span>ranker AUC</span></div>
+            <div><b>12 ms</b><span>p95 latency on /recommend</span></div>
+            <div><b>~90</b><span>requests per second, 0 failures</span></div>
             </div>
             <div class="stack">PySpark · LightGBM · ONNX · Java · Spring Boot · Redis · Kafka · Elasticsearch</div>
             <div class="links">
-              <a href="https://enoch-nemili.github.io/ecommerce-recsys/" target="_blank" rel="noopener">Live demo</a>
-              <a href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener">Source code</a>
+            <a href="https://enoch-nemili.github.io/ecommerce-recsys/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
-
-        <article class="proj" id="p-codeagent">
-          <a class="shot" href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener"><img src="assets/codeagent.png" alt="CodeAgent: multi-agent AI code review for GitHub pull requests" width="1280" height="640"></a>
-          <div class="body">
+          </article>
+          <article class="proj" id="p-codeagent" role="tabpanel" aria-labelledby="t-codeagent">
+            <canvas class="scene" aria-hidden="true"></canvas>
             <div class="tagline"><span class="label">Multi-agent · LangGraph</span><span class="ver">v0.1.0</span></div>
-            <h3><a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">CodeAgent</a></h3>
+            <h3>CodeAgent</h3>
             <p>A team of AI reviewers for GitHub pull requests: one looks for logic bugs, one for style and one for security, all at once. I planted 20 known bugs to test it and found it was silently throwing away correct findings, and that the models got line numbers wrong when they had to count. Fixing both raised the share of bugs caught from 50% to 75%. The specialist team caught more bugs than a single all-in-one prompt, though the single prompt made fewer false alarms.</p>
             <div class="metrics">
-              <div><b>50% → 75%</b><span>seeded bugs caught after two benchmark-driven fixes</span></div>
-              <div><b>75% vs 60%</b><span>specialists vs one prompt (precision 65% vs 92%)</span></div>
-              <div><b>45</b><span>tests, plus mypy and ruff in CI</span></div>
+            <div><b>50% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 75%</b><span>seeded bugs caught after two benchmark-driven fixes</span></div>
+            <div><b>75% vs 60%</b><span>specialists vs one prompt (precision 65% vs 92%)</span></div>
+            <div><b>45</b><span>tests, plus mypy and ruff in CI</span></div>
             </div>
             <div class="stack">LangGraph · Ollama / OpenAI · PyGithub · Pydantic · Click · pytest</div>
             <div class="links">
-              <a href="https://enoch-nemili.github.io/codeagent-ai/" target="_blank" rel="noopener">Live demo</a>
-              <a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">Source code</a>
+            <a href="https://enoch-nemili.github.io/codeagent-ai/" target="_blank" rel="noopener">Live demo</a>
+            <a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">Source code</a>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -938,99 +649,202 @@ body { background: transparent; } html { background: var(--bg); }
   $$("[data-copy]").forEach(b => b.addEventListener("click", copyEmail));
 
   const root = document.documentElement;
-  try { const saved = localStorage.getItem("pf-theme"); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
+  try { const saved = localStorage.getItem("site-theme"); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
   function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function toggleTheme() {
     root.dataset.theme = isDark() ? "light" : "dark";
-    try { localStorage.setItem("pf-theme", root.dataset.theme); } catch (e) {}
+    try { localStorage.setItem("site-theme", root.dataset.theme); } catch (e) {}
   }
   $("#theme").addEventListener("click", toggleTheme);
 
-  /* the marble is at full strength on the opening screen, dims behind the reading sections,
-     and comes back up for the contact section */
-  const topBar = $("#top"), marble = $(".marble"), stage = $(".stage"), closing = $(".closing");
-  const clamp = x => Math.max(0, Math.min(1, x));
-  function onScroll() {
-    const h = innerHeight;
-    topBar.classList.toggle("moved", scrollY > 24);
-    const past = clamp((h * .9 - stage.getBoundingClientRect().bottom) / (h * .5));
-    const end = clamp((h - closing.getBoundingClientRect().top) / (h * .45));
-    marble.style.setProperty("--dim", (.80 * past - .08 * end * past).toFixed(3));
+  /* project picker: one panel at a time; links to #p-... open the matching project */
+  const roster = $(".roster"), panels = $$(".proj"), tabs = $$("button", roster);
+  function pick(id, focus) {
+    const i = panels.findIndex(p => p.id === id); if (i < 0) return false;
+    panels.forEach((p, n) => p.classList.toggle("show", n === i));
+    tabs.forEach((t, n) => { t.setAttribute("aria-selected", n === i); t.tabIndex = n === i ? 0 : -1; });
+    if (roster.scrollWidth > roster.clientWidth) roster.scrollTo({ left: tabs[i].offsetLeft - roster.offsetLeft - 22, behavior: reduce ? "auto" : "smooth" });
+    if (focus) tabs[i].focus({ preventScroll: true });
+    return true;
   }
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(panels[i].id));
+    t.addEventListener("keydown", e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      const n = d ? (i + d + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+      if (n >= 0) { e.preventDefault(); pick(panels[n].id, true); }
+    });
+  });
+  const openProject = id => { if (pick(id)) $(".pick").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#p-"]'); if (!a) return;
+    e.preventDefault(); openProject(a.hash.slice(1)); history.replaceState(null, "", a.hash);
+  });
+  if (location.hash.startsWith("#p-")) requestAnimationFrame(() => openProject(location.hash.slice(1)));
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#p-")) openProject(location.hash.slice(1)); });
 
-  /* marbled ink */
+  const topBar = $("#top"), stage = $(".stage");
+  const onScroll = () => topBar.classList.toggle("moved", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* wind: thin streams crossing the opening screen, bending around the cursor */
   (() => {
-    const c = $("#marble"), gl = c.getContext("webgl2", { antialias: false, powerPreference: "low-power" });
-    if (!gl) return;
-    const VS = `#version 300 es
-in vec2 p; out vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
-    const FS = `#version 300 es
-precision highp float; in vec2 v; out vec4 o;
-uniform sampler2D m; uniform vec2 r; uniform float t; uniform vec2 q; uniform float k; uniform float s; uniform float l;
-void main(){
-  float a = r.x / r.y, b = 16. / 9.;
-  vec2 u = v - .5; u *= a > b ? vec2(1., b / a) : vec2(a / b, 1.); u = u * .74 + .5; u.y -= s;
-  vec2 w = u * 5.;
-  u += .020 * vec2(sin(w.y * 1.3 + t * .23) + .6 * sin(w.x * 2.1 - t * .17), cos(w.x * 1.1 - t * .19) + .6 * cos(w.y * 1.9 + t * .21));
-  vec2 d = (v - q) * vec2(a, 1.); float g = k * exp(-dot(d, d) * 16.);
-  u -= g * d * .30; u += g * .035 * vec2(-d.y, d.x) * 6.;
-  float x = texture(m, vec2(u.x, 1. - u.y)).r;
-  vec3 z = mix(vec3(.031,.051,.098), vec3(.071,.149,.314), smoothstep(0., .35, x));
-  z = mix(z, vec3(.243,.400,.698), smoothstep(.35, .72, x));
-  z = mix(z, vec3(.808,.863,.969), smoothstep(.72, 1., x) * (.72 + .28 * sin(u.x * 7. + t * .3)));
-  z += g * x * .10;
-  vec3 y = mix(vec3(.973,.969,.953), vec3(.800,.843,.925), smoothstep(0., .35, x));
-  y = mix(y, vec3(.482,.592,.784), smoothstep(.35, .72, x));
-  y = mix(y, vec3(.149,.263,.478), smoothstep(.72, 1., x));
-  o = vec4(mix(z, y, l), 1.);
-}`;
-    const pr = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
-      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh);
+    const c = $("#wind"), g = c.getContext("2d"); if (!g) return;
+    let W = 0, H = 0, S = 1, raf = 0, last = 0, t = 0, seen = true, mx = -999, my = -999, gust = 0, gustTo = 0, lines = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const make = any => ({ x: any ? rnd(-.3, 1.1) * W : -rnd(200, 700), y: rnd(-.05, 1.05) * H, len: rnd(180, 620), v: rnd(90, 330), w: rnd(.8, 2.6), a: rnd(.25, .85), p: rnd(0, 6.3), white: Math.random() < .55 });
+    function size() {
+      W = stage.clientWidth; H = stage.clientHeight; S = Math.min(devicePixelRatio || 1, 2); c.width = W * S; c.height = H * S;
+      lines = Array.from({ length: Math.round(Math.min(90, 26 + W / 20)) }, () => make(true)); draw();
     }
-    gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), ur = U("r"), ut = U("t"), uq = U("q"), uk = U("k"), us = U("s"), ul = U("l");
-    let sc = scrollY, light = isDark() ? 0 : 1, ready = false, raf = 0, last = 0, t = 0, k = 0, kTo = 0, mx = .8, my = .5, qx = .8, qy = .5;
+    function yAt(l, x) {
+      let y = l.y - x * .13 + Math.sin(x * .0032 + l.p + t * .35) * 24 + Math.sin(x * .0075 - t * .5 + l.p) * 7;
+      const dx = x - mx, dy = y - my, d = Math.exp(-(dx * dx + dy * dy) / 26000);
+      return y + Math.sign(dy || 1) * d * 62 * gust;
+    }
     function draw() {
-      gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, t); gl.uniform2f(uq, qx, qy); gl.uniform1f(uk, k); gl.uniform1f(us, reduce ? 0 : (sc / Math.max(1, root.scrollHeight - innerHeight) - .5) * .20); gl.uniform1f(ul, light);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const dark = isDark(), N = 16; g.setTransform(S, 0, 0, S, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "butt";
+      for (const l of lines) {
+        const col = dark ? (l.white ? "190,230,250" : "77,185,230") : (l.white ? "255,255,255" : "72,182,228");
+        const gr = g.createLinearGradient(l.x, 0, l.x + l.len, 0), a = l.a * (dark ? .5 : 1);
+        gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(.75, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
+        g.strokeStyle = gr; g.lineWidth = l.w; g.beginPath();
+        for (let i = 0; i <= N; i++) { const x = l.x + l.len * i / N; i ? g.lineTo(x, yAt(l, x)) : g.moveTo(x, yAt(l, x)); }
+        g.stroke();
+      }
     }
     function frame(now) {
-      raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
-      const e = 1 - Math.exp(-dt * 4); qx += (mx - qx) * e; qy += (my - qy) * e; k += (kTo - k) * e; sc += (scrollY - sc) * e; light += ((isDark() ? 0 : 1) - light) * e;
+      raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt; gust += (gustTo - gust) * (1 - Math.exp(-dt * 5));
+      lines.forEach((l, i) => { l.x += l.v * dt * (1 + gust * .5); if (l.x > W + 40) lines[i] = make(false); });
       draw(); play();
     }
-    function play() { if (ready && !reduce && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
-    function pause() { cancelAnimationFrame(raf); raf = 0; }
-    function size() {
-      const s = Math.min(devicePixelRatio || 1, 1.5);
-      c.width = Math.max(1, Math.round(marble.clientWidth * s)); c.height = Math.max(1, Math.round(marble.clientHeight * s));
-      gl.viewport(0, 0, c.width, c.height); if (ready) draw();
+    const play = () => { if (seen && !reduce && !document.hidden && !raf) raf = requestAnimationFrame(frame); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    new ResizeObserver(size).observe(stage);
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? play() : stop(); }).observe(stage);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : play());
+    new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    if (matchMedia("(pointer: fine)").matches) {
+      stage.addEventListener("pointermove", e => { const b = stage.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; gustTo = 1; });
+      stage.addEventListener("pointerleave", () => { gustTo = 0; });
     }
-    new ResizeObserver(size).observe(marble);
-    if (reduce) new MutationObserver(() => { light = isDark() ? 0 : 1; if (ready) draw(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    document.addEventListener("visibilitychange", () => document.hidden ? pause() : play());
-    if (matchMedia("(pointer: fine)").matches && !reduce) {
-      addEventListener("pointermove", e => { mx = e.clientX / marble.clientWidth; my = 1 - e.clientY / marble.clientHeight; kTo = 1; }, { passive: true });
-      root.addEventListener("pointerleave", () => { kTo = 0; });
-    }
-    c.addEventListener("webglcontextlost", () => { ready = false; pause(); c.classList.remove("live"); });
-    const im = new Image();
-    im.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
-      ready = true; size(); c.classList.add("live"); play();
+  })();
+
+  /* one small animated drawing per project, showing the idea behind it */
+  (() => {
+    const h = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+    const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    const mod = (a, b) => ((a % b) + b) % b;
+    let g, W, H, C;
+    const slab = (x, y, w, hh, col, a = 1) => { const k = hh * .21; g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w + k, y); g.lineTo(x + w, y + hh); g.lineTo(x, y + hh); g.fill(); g.globalAlpha = 1; };
+    const box = (x, y, w, hh, col, lw = 2) => { const k = hh * .21; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w + k, y); g.lineTo(x + w, y + hh); g.lineTo(x, y + hh); g.closePath(); g.stroke(); };
+    const line = (x1, y1, x2, y2, col, lw = 2, a = 1) => { g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.globalAlpha = 1; };
+    const dot = (x, y, r, col, a = 1) => { g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; };
+    const streak = (x, y, l, col, r = 4) => { const q = g.createLinearGradient(x - l, 0, x, 0); q.addColorStop(0, col + "00"); q.addColorStop(1, col); g.strokeStyle = q; g.lineWidth = r; g.beginPath(); g.moveTo(x - l, y); g.lineTo(x, y); g.stroke(); dot(x, y, r, col); };
+    const S = {
+      /* messages pass four checks; the odd bad one is stopped */
+      harborline(t) {
+        const gates = [.24, .42, .60, .78].map(x => x * W), sp = W / 7;
+        for (let i = -1; i < 9; i++) {
+          const n = i - Math.floor(t * 95 / sp), x = mod(t * 95, sp) + i * sp, bad = mod(n, 4) === 1, y = H * (.5 + .17 * Math.sin(n * 2.4)), stop = gates[mod(n, 3)] - 12;
+          if (bad && x > stop) { const k = (x - stop) / sp; if (k < 1.1) { dot(stop, y, 6, C.bad, 1 - k * .8); g.globalAlpha = 1 - k * .9; line(stop - 9 - k * 14, y - 9 - k * 14, stop - 3 - k * 8, y - 3 - k * 8, C.bad); line(stop - 9 - k * 14, y + 9 + k * 14, stop - 3 - k * 8, y + 3 + k * 8, C.bad); g.globalAlpha = 1; } }
+          else streak(x, y, 64, bad ? C.bad : C.accent, 5);
+        }
+        gates.forEach((x, i) => slab(x - 14, H * .16, 9, H * .68, i === 3 ? C.sky : C.fg));
+      },
+      /* a refund waits at the gate until a person approves it */
+      dispute(t) {
+        const p = mod(t, 5) / 5, gx = W * .56, open = ease((p - .52) * 9) * (1 - ease((p - .88) * 9)), x = p < .56 ? W * .06 + ease(p / .3) * (gx - W * .06 - 46) : gx - 46 + ease((p - .56) / .3) * W * .36;
+        line(W * .05, H * .66, W * .95, H * .66, C.line, 2);
+        slab(gx, H * .14 - open * H * .3, 11, H * .52, C.fg); slab(gx + W * .335, H * .30, 62, H * .36, C.sky, .35 + .65 * ease((p - .8) * 8));
+        slab(x - 28, H * .66 - 34, 50, 30, C.accent); g.globalAlpha = 1;
+        const w = p > .28 && p < .56, cy = H * .30, cx = gx + W * .13; dot(cx, cy, 17, C.fg); slab(cx - 24, cy + 23, 46, 24, C.fg);
+        if (p > .46) { const k = ease((p - .46) * 10); g.strokeStyle = C.good; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 36, cy + 4); g.lineTo(cx + 36 + 9 * k, cy + 4 + 10 * k); g.lineTo(cx + 36 + 9 * k + 20 * k, cy + 14 * k + 4 - 26 * k); g.stroke(); }
+        else if (w) for (let i = 0; i < 3; i++) dot(cx + 38 + i * 12, cy, 3.4, C.faint, mod(t * 2.4 - i * .3, 1.2) < .6 ? 1 : .25);
+      },
+      /* attacks hit the wall; about 4 in 100 get through */
+      redteam(t) {
+        const wx = W * .60;
+        for (let i = 0; i < 50; i++) {
+          const d = 1.5 + h(i) * 1.5, q = t / d + h(i + 90), n = Math.floor(q), p = q - n, y0 = H * (.1 + .8 * h(i * 3 + n)), thru = i < 2, hit = wx - 10;
+          if (thru) streak(-20 + p * (W + 60), y0, 46, C.bad, 3.4);
+          else if (p < .62) streak(-20 + p / .62 * (hit + 20), y0, 40, C.bad, 2.6);
+          else { const k = (p - .62) / .38; dot(hit - k * 110, y0 + (h(i + n) - .5) * 130 * k, 2.8, C.bad, 1 - k); }
+        }
+        slab(wx - 6, H * .05, 17, H * .9, C.fg); slab(wx + 22, H * .05, 6, H * .9, C.sky);
+      },
+      /* easy questions go to the small model, hard ones to the large, repeats come straight back */
+      gateway(t) {
+        const rx = W * .36, sx = W * .80, ys = H * .24, yl = H * .70;
+        line(0, H / 2, rx, H / 2, C.line); line(rx, H / 2, W * .52, ys, C.line); line(W * .52, ys, sx, ys, C.line); line(rx, H / 2, W * .52, yl, C.line); line(W * .52, yl, sx, yl, C.line);
+        for (let i = 0; i < 9; i++) {
+          const q = t / 3.4 + i / 9, n = Math.floor(q) * 9 + i, p = q - Math.floor(q), kind = [0, 0, 1, 2, 0, 2, 0, 1, 2][i], x = p * sx * 1.02;
+          if (kind === 2 && x > rx) { const k = (x - rx) / (sx - rx); if (k < .6) dot(rx - k * W * .5, H / 2 + Math.sin(k * 5.2) * H * .34, 5, C.good, 1 - k * 1.3); continue; }
+          const m = Math.max(0, Math.min(1, (x - rx) / (W * .16))), y = H / 2 + ((kind ? yl : ys) - H / 2) * m; streak(Math.min(x, sx), y, m > 0 && m < 1 ? 6 : 42, kind ? C.fg : C.accent, kind ? 6.5 : 4.5);
+        }
+        slab(rx - 14, H * .33, 26, H * .34, C.sky); slab(sx, ys - 17, 42, 34, C.accent); slab(sx - 4, yl - 34, 92, 68, C.fg);
+      },
+      /* 28 test cases, 25 pass: 89% */
+      evalforge(t) {
+        const n = 28, cols = W > 520 ? 14 : 7, rows = n / cols, s = Math.min((W * .86) / cols, (H * .72) / rows), sz = s * .66, x0 = (W - cols * s) / 2 + s * .12, y0 = (H - rows * s) / 2 + s * .17, p = mod(t, 6.5) * 7;
+        for (let i = 0; i < n; i++) { const x = x0 + (i % cols) * s, y = y0 + Math.floor(i / cols) * s, k = ease(p - i), bad = i === 8 || i === 17 || i === 23; box(x, y, sz, sz, C.line); if (k > 0) slab(x + sz * (1 - k) * .5, y + sz * (1 - k) * .5, sz * k, sz * k, bad ? C.bad : C.accent); if (p > i && p < i + 1) box(x - 5, y - 5, sz + 10, sz + 10, C.fg, 2.5); }
+      },
+      /* a scan passes over a message and covers the private parts */
+      aegis(t) {
+        const p = mod(t, 5) / 5, sx = ease(p / .62) * W * 1.04, rows = 5, rh = H * .155;
+        for (let r = 0; r < rows; r++) { let x = W * .08, i = 0; const y = H * .13 + r * rh; while (x < W * .88) { const w = 26 + h(r * 17 + i) * 74, priv = h(r * 31 + i * 7) > .80; if (x + w > W * .93) break; const done = sx > x + w; slab(x, y, w, 12, priv ? C.bad : C.faint, priv ? 1 : .38); if (priv && done) slab(x - 5, y - 6, w + 10, 24, C.fg); x += w + 14; i++; } }
+        if (p < .64) { const q = g.createLinearGradient(sx - 90, 0, sx, 0); q.addColorStop(0, C.sky + "00"); q.addColorStop(1, C.sky); g.globalAlpha = .45; g.fillStyle = q; g.fillRect(sx - 90, 0, 90, H); g.globalAlpha = 1; line(sx, 0, sx, H, C.accent, 3); }
+      },
+      /* same tasks without and with the skill: 0 of 6, then 6 of 6 */
+      skillbench(t) {
+        const p = mod(t, 5.5) * 2.2, s = Math.min(W * .125, 86), x0 = (W - s * 6) / 2, sz = Math.min(s * .66, H * .27);
+        for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = x0 + i * s, y = H * (r ? .56 : .15), k = ease(p - i - r * .4); box(x, y, sz, sz, C.line); if (k <= 0) continue; if (r) { slab(x, y, sz, sz, C.accent, k); g.strokeStyle = C.surface; g.lineWidth = 4; g.beginPath(); g.moveTo(x + sz * .34, y + sz * .52); g.lineTo(x + sz * .53, y + sz * .72); g.lineTo(x + sz * .86, y + sz * .3); g.globalAlpha = k; g.stroke(); g.globalAlpha = 1; } else { const m = sz * .28; line(x + m + sz * .1, y + m, x + sz - m + sz * .1, y + sz - m, C.bad, 3.5, k); line(x + sz - m + sz * .1, y + m, x + m + sz * .1, y + sz - m, C.bad, 3.5, k); } }
+      },
+      /* a question lands among the papers and pulls in the five nearest */
+      papermind(t) {
+        const n = Math.floor(t / 3.2), p = mod(t, 3.2) / 3.2, qx = W * (.22 + .56 * h(n + 5)), qy = H * (.28 + .44 * h(n + 50)), pts = [];
+        for (let i = 0; i < 64; i++) { const x = W * (.04 + .92 * h(i * 2.3)), y = H * (.08 + .84 * h(i * 5.1 + 3)); pts.push([Math.hypot(x - qx, y - qy), x, y]); }
+        pts.sort((a, b) => a[0] - b[0]); pts.forEach(([, x, y], i) => { const k = i < 5 ? ease((p - .16 - i * .06) * 7) : 0; if (k) line(qx, qy, qx + (x - qx) * k, qy + (y - qy) * k, C.accent, 2); slab(x - 6 - k * 3, y - 8 - k * 4, 12 + k * 6, 16 + k * 8, k > .9 ? C.accent : C.faint, k > .9 ? 1 : .42); });
+        dot(qx, qy, 9, C.fg); g.strokeStyle = C.fg; g.lineWidth = 2; g.globalAlpha = 1 - ease(p * 2); g.beginPath(); g.arc(qx, qy, 9 + ease(p * 2) * 70, 0, 7); g.stroke(); g.globalAlpha = 1;
+      },
+      /* cars stream past; one stops, and only then does the expensive check look */
+      sentryeye(t) {
+        const p = mod(t, 6) / 6, lanes = [.17, .41, .65];
+        for (let i = 0; i < 4; i++) line(0, H * (.10 + i * .24), W, H * (.10 + i * .24), C.line, i % 3 ? 1.5 : 3);
+        lanes.forEach((ly, r) => { for (let i = 0; i < 6; i++) { const sp = W / 4.2, x = mod(t * (105 + r * 28) + i * sp + r * 60, sp * 6) - 70; if (r === 1) continue; slab(x, H * ly, 48, H * .10, i % 3 ? C.faint : C.accent, i % 3 ? .55 : 1); } });
+        const cx = W * .56, x = p < .3 ? -60 + ease(p / .3 * .5) * 2 * (cx + 60) : p < .86 ? cx : cx + ease((p - .86) * 5) * W * .7, k = ease((p - .36) * 8) * (1 - ease((p - .84) * 14));
+        slab(x, H * .41, 48, H * .10, k > .1 ? C.bad : C.fg);
+        if (k > 0) { const q = 26 - k * 12, a = x - q, b = H * .41 - q, w = 58 + q * 2, hh = H * .10 + q * 2, m = 14; g.globalAlpha = k; g.strokeStyle = C.bad; g.lineWidth = 3; g.beginPath(); for (const [u, v, dx, dy] of [[a, b, 1, 1], [a + w, b, -1, 1], [a, b + hh, 1, -1], [a + w, b + hh, -1, -1]]) { g.moveTo(u + dx * m, v); g.lineTo(u, v); g.lineTo(u, v + dy * m); } g.stroke(); g.globalAlpha = 1; }
+      },
+      /* clicks stream in and the products re-rank */
+      recsys(t) {
+        const n = 7, q = t / 2.6, a = Math.floor(q), k = ease((q - a - .35) * 2.2), rank = e => { const s = Array.from({ length: n }, (_, i) => [h(i * 7 + e * 3.3), i]).sort((u, v) => v[0] - u[0]); const r = []; s.forEach(([v, i], j) => r[i] = [j, v]); return r; }, A = rank(a), B = rank(a + 1), rh = H * .84 / n, x0 = W * .34;
+        for (let i = 0; i < 16; i++) { const p = mod(t * (.45 + h(i) * .4) + h(i + 9), 1); dot(p * W * .29, H * (.12 + .76 * h(i * 3)) * (1 - p) + H * .5 * p, 3.6, C.accent, 1 - p * .5); }
+        line(W * .30, H * .08, W * .30, H * .92, C.sky, 4);
+        for (let i = 0; i < n; i++) { const y = H * .08 + (A[i][0] + (B[i][0] - A[i][0]) * k) * rh, w = (.18 + .82 * (A[i][1] + (B[i][1] - A[i][1]) * k)) * W * .56, top = (k > .5 ? B : A)[i][0] === 0; slab(x0, y + rh * .17, w, rh * .62, top ? C.accent : C.fg, top ? 1 : .22 + .06 * i); }
+      },
+      /* three reviewers read the same code at once and flag different lines */
+      codeagent(t) {
+        const n = 9, rh = H * .86 / n, cols = [C.accent, C.fg, C.bad], p = mod(t, 5) / 4 * n, mine = [2, 5, 7];
+        for (let i = 0; i < n; i++) { const y = H * .07 + i * rh, ind = [0, 1, 1, 2, 2, 1, 1, 2, 0][i], x = W * .16 + ind * 26, w = W * (.2 + .36 * h(i + 3)), f = mine.indexOf(i), k = f >= 0 ? ease(p - i - f * .5) : 0; slab(x, y + rh * .32, w, rh * .34, k > 0 ? cols[f] : C.faint, k > 0 ? .35 + .65 * k : .38); if (k > 0) slab(W * .80, y + rh * .16, W * .09 * k, rh * .68, cols[f]); }
+        for (let r = 0; r < 3; r++) { const y = H * .07 + Math.max(0, Math.min(n - .4, p - r * .5)) * rh; slab(W * .05 + r * 15, y, 8, rh * .9, cols[r]); }
+      },
     };
-    im.src = "assets/marble-map.webp";
+    const cs = panels.map(p => $("canvas", p)); let raf = 0, vis = false, t0 = performance.now();
+    function paint(now) {
+      const i = panels.findIndex(p => p.classList.contains("show")), c = cs[i], w = c.clientWidth, hh = c.clientHeight, s = Math.min(devicePixelRatio || 1, 2); if (!w || !hh) return;
+      if (c.width !== Math.round(w * s) || c.height !== Math.round(hh * s)) { c.width = Math.round(w * s); c.height = Math.round(hh * s); }
+      const v = getComputedStyle(root), q = n => v.getPropertyValue(n).trim(); C = { fg: q("--fg"), accent: q("--accent"), sky: q("--sky"), faint: q("--faint"), line: q("--rule"), bad: q("--bad"), good: q("--good"), surface: q("--surface") };
+      g = c.getContext("2d"); g.setTransform(s, 0, 0, s, 0, 0); g.clearRect(0, 0, w, hh); W = w; H = hh; S[panels[i].id.slice(2)](reduce ? 3.4 : (now - t0) / 1000);
+    }
+    const loop = now => { raf = 0; paint(now); go2(); };
+    const go2 = () => { if (vis && !reduce && !document.hidden && !raf) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { paint(performance.now()); go2(); } else { cancelAnimationFrame(raf); raf = 0; } }).observe($(".panels"));
+    document.addEventListener("visibilitychange", go2);
+    const again = () => { t0 = performance.now(); paint(t0); };
+    new MutationObserver(again).observe($(".panels"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(() => paint(performance.now())).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    new ResizeObserver(() => paint(performance.now())).observe($(".panels"));
   })();
 
   const navLinks = $$(".nav a");
@@ -1094,7 +908,7 @@ void main(){
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
   /* menu: quick navigation (phone menu button, or Ctrl/Cmd K on desktop) */
-  const go = h => () => { const el = $(h); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+  const go = h => () => { if (h.startsWith("#p-")) return openProject(h.slice(1)); const el = $(h); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
   const open = u => () => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.click(); };
   const items = [
     ["How It Fits Together", "Section", go("#system")],
