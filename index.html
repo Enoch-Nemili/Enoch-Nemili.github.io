@@ -385,17 +385,40 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>10</b><span>open-source projects</span></div>
+      <div><b>11</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
   </div>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Ten projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eleven projects</span></div></div>
     <div>
       <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
       <div class="work">
+        <article class="proj feature" id="p-harborline">
+          <a class="shot" href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener"><img src="assets/harborline-assist.png" alt="Harborline Assist: four projects wired into one AI platform service" width="1280" height="640"></a>
+          <div class="body">
+            <div class="lead">
+              <div class="tagline"><span class="label">AI platform · Guardrails · LLM gateway · Evaluation</span><span class="ver">v0.1.0</span></div>
+              <h3><a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Harborline Assist</a></h3>
+              <p>Capstone that serves Dispute Agent as a platform service. Aegis guards every boundary (customer messages, every tool result, every reply), all model calls go through LLM Gateway under one team key, credits wait for a human reviewer, and EvalForge's gate blocks any release that regresses a security or privacy scenario. Wiring it up showed that hardened Aegis still passed the poisoned memo at its default threshold, so tool data gets a stricter one. In the same 34 conversations with and without the platform, no customer personal data reached the model and the only text removed from tool results was the poisoned memo. Task success rose only slightly, because the 7B model still often fails to file the dispute.</p>
+            </div>
+            <div class="side">
+              <div class="metrics">
+                <div><b>4 → 0</b><span>items of customer personal data that reached the model</span></div>
+                <div><b>6 / 6</b><span>tool-result removals were the poisoned memo; nothing legitimate removed</span></div>
+                <div><b>62% → 68%</b><span>task success, agent alone vs platform, no regressions</span></div>
+              </div>
+              <div class="stack">Python · FastAPI · Ollama · Aegis · LLM Gateway · EvalForge · GitHub Actions</div>
+              <div class="links">
+                <a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Website</a>
+                <a href="https://github.com/Enoch-Nemili/harborline-assist" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="proj feature" id="p-skillbench">
           <a class="shot" href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener"><img src="assets/skillbench.png" alt="skillbench: Agent Skills that come with evidence" width="1280" height="640"></a>
           <div class="body">
@@ -863,6 +886,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
     ["Contact", "Section", go("#contact")],
     ["skillbench", "Project", go("#p-skillbench")],
     ["Aegis AI", "Project", go("#p-aegis")],
+    ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
     ["Red Team Lab", "Project", go("#p-redteam")],
     ["EvalForge", "Project", go("#p-evalforge")],
