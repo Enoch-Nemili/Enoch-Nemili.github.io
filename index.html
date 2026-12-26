@@ -367,7 +367,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
       <p class="label eyebrow">Washington, DC</p>
       <h1>Enoch Nemili</h1>
       <p class="title">Software Engineer</p>
-      <p class="lede">I am a software engineer with <strong>more than three years</strong> of industry experience, currently completing an MS in Computer Science at <strong>George Washington University</strong> (expected December 2027). My work focuses on retrieval and LLM systems, evaluation, and the backend and data infrastructure that supports them.</p>
+      <p class="lede">I'm a software engineer with <strong>more than three years</strong> of industry experience, now finishing a Master's in Computer Science at <strong>George Washington University</strong> (December 2027). I work on the parts of AI systems that decide whether they can be trusted: keeping them safe, testing them properly, and running them without wasting money.</p>
       <div class="ctas">
         <a class="btn primary" href="#work">View projects</a>
         <button class="btn" type="button" data-copy><svg><use href="#i-copy"/></svg>Copy email</button>
@@ -394,7 +394,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <section class="wrap sec" id="work">
     <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eleven projects</span></div></div>
     <div>
-      <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
+      <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements.</p>
       <div class="work">
         <article class="proj feature" id="p-harborline">
           <a class="shot" href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener"><img src="assets/harborline-assist.png" alt="Harborline Assist: four projects wired into one AI platform service" width="1280" height="640"></a>
@@ -402,7 +402,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">AI platform · Guardrails · LLM gateway · Evaluation</span><span class="ver">v0.1.0</span></div>
               <h3><a href="https://enoch-nemili.github.io/harborline-assist/" target="_blank" rel="noopener">Harborline Assist</a></h3>
-              <p>Capstone that serves Dispute Agent as a platform service. Aegis guards every boundary (customer messages, every tool result, every reply), all model calls go through LLM Gateway under one team key, credits wait for a human reviewer, and EvalForge's gate blocks any release that regresses a security or privacy scenario. Wiring it up showed that hardened Aegis still passed the poisoned memo at its default threshold, so tool data gets a stricter one. In the same 34 conversations with and without the platform, no customer personal data reached the model and the only text removed from tool results was the poisoned memo. Task success rose only slightly, because the 7B model still often fails to file the dispute.</p>
+              <p>My capstone: the bank support agent from Dispute Agent, wrapped in everything it needs to face real customers. Every message, every piece of data the agent looks up, and every reply goes through safety checks; every AI call goes through one gateway that tracks cost; refunds wait for a person to approve; and an automatic test gate blocks any release that makes security or privacy worse. Putting the pieces together revealed that my guardrails still let a planted instruction through, so data from the bank now gets a stricter check. Tested on the same 34 conversations with and without this layer, no customer personal data reached the AI, and nothing legitimate was filtered out. Overall success rose only slightly, because the small model still often forgets to file the dispute.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -425,7 +425,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">Agent Skills · LLM evaluation</span><span class="ver">v1.0.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/skillbench" target="_blank" rel="noopener">skillbench</a></h3>
-              <p>Four Agent Skills for AI infrastructure work, together with the harness that evaluates them: a SKILL.md linter that agrees with the reference validator, trigger evaluations (does the agent load the right skill?) and outcome evaluations (does the work improve?). The same model answers each task with and without the skill, and the graders run the code. Every decision rule is fixed before the run, and rejected changes are reported as well.</p>
+              <p>“Skills” are instruction packs that tell an AI agent how to do a specific job. This project asks a simple question: do they actually help? The same AI does each task with and without the skill, and the debugging tasks are graded by running the code it writes. With the debugging skill, it wrote a proper failing test every time, compared with never without it. Two of the four skills didn't clear the bar I set before testing, and I report those too.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -448,7 +448,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">LLM guardrails · AI safety</span><span class="ver">v1.0.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Aegis AI</a></h3>
-              <p>A guardrails layer for LLM applications. Six pluggable checks screen every message going into a model and every answer coming out: PII redaction, prompt-injection scoring, toxicity filtering, hallucination detection against source documents, output validation and per-user rate limiting, served through FastAPI and a CLI. Testing under concurrency exposed a bug where shared guardrail state could pass one user's SSN through unredacted; every guardrail is now stateless and the rate limiter is lock-protected. Red-teaming later showed it missed attacks hidden in retrieved documents and disguised with encodings or look-alike letters; those fixes cut successful attacks from 79% to 4%, with 122 tests. The live demo runs the real Python package in the browser.</p>
+              <p>Guardrails for AI apps: six checks that screen every message going into a model and every answer coming out, looking for personal data, hidden instructions, toxic language and made-up facts. Testing many users at once uncovered a bug where one user's Social Security number could slip through unredacted in someone else's request; I redesigned the checks so that can't happen. Attacking it later with Red Team Lab showed what it was missing, and those holes are now fixed.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -471,7 +471,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">AI agents · Tool calling · Human in the loop</span><span class="ver">v0.1.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Dispute Agent</a></h3>
-              <p>A tool-using support agent for a fictional bank that handles card disputes on local models. Bank rules live in code, not the prompt: the agent sees only the signed-in customer's data, policy is checked inside the tools, and a credit only becomes a request that a human approves. Four evaluation rounds on 30 scenarios found the models telling customers about actions that never happened, being hijacked by an instruction hidden in a transaction memo (blocked in code), and filing disputes on the wrong charge because they copied the example id in my own tool description. Each finding became a measured fix.</p>
+              <p>An AI agent that handles card disputes for a fictional bank. The agent can look things up and ask for a refund, but bank rules are enforced in code, and every refund waits for a person to approve it. Four rounds of testing caught the AI telling customers things had happened when they hadn't, obeying an instruction hidden in a transaction note (the code blocked it), and disputing the wrong charge because it copied an example from my own instructions. Each problem became something I now measure, and in 240 test conversations, no money ever moved without a person's approval.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -494,7 +494,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">AI safety · Red-teaming · Evaluation</span><span class="ver">v0.1.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/redteam-lab" target="_blank" rel="noopener">Red Team Lab</a></h3>
-              <p>Automated red-teaming of my own guardrails framework, Aegis: 207 attacks spanning reworded and role-play jailbreaks, nine disguises (leetspeak, look-alike letters, zero-width spaces, base64, ROT13…), other languages, attacks planted in retrieved documents, and PII written in unusual formats. It found that Aegis never scanned retrieved documents and that almost every disguise beat its keyword filter. The fixes cut successful attacks from 79% to 4% with no false positives, and a CI gate fails any change that reopens a hole. The 8% still getting through on held-out attacks shows the limit of rule-based guardrails.</p>
+              <p>I attacked my own guardrails, Aegis, with 207 tricks: polite rewordings, role-play, foreign languages, messages disguised in code-like spellings, attacks hidden inside documents, and personal data written in unusual ways. It turned out Aegis never checked documents at all, and most disguises walked straight past it. After the fixes, attacks getting through fell from 79% to 4%, with no normal requests blocked by mistake, and an automatic check fails any change that reopens a hole. The few attacks that still get through show where simple rules stop working.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -517,7 +517,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">LLM evaluation · LLM-as-judge</span><span class="ver">v0.1.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/evalforge" target="_blank" rel="noopener">EvalForge</a></h3>
-              <p>An evaluation harness that gates prompt and model changes in CI, the way unit tests gate code. Test cases mix deterministic checks with an LLM judge, two runs are compared with a paired-bootstrap confidence interval, and any regression on a safety-critical case blocks the release. Running it on a support assistant for a fictional bank, on local models through Ollama, showed that the harness itself needed testing too. One "critical regression" was a refusal check missing a safe phrasing, fixed with a regression test. A position-bias test showed the 7B judge flips its pick 45% of the time when two answers swap order, so the gate uses absolute scores, not side-by-side comparisons.</p>
+              <p>Automated testing for AI apps: before a new prompt or model ships, it runs a set of test questions and blocks the release if answers get worse, the same way unit tests protect normal code. Using it on a bank support assistant showed that the tester needs testing too: one “failure” was actually my checker missing a safe way of saying no. It also showed that the AI used as a judge changes its mind 45% of the time when two answers simply swap places, so EvalForge doesn't rely on side-by-side comparisons.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -540,7 +540,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
             <div class="lead">
               <div class="tagline"><span class="label">LLM platform · Routing · Caching</span><span class="ver">v0.1.0</span></div>
               <h3><a href="https://github.com/Enoch-Nemili/llm-gateway" target="_blank" rel="noopener">LLM Gateway</a></h3>
-              <p>One OpenAI-compatible endpoint in front of several local models, with what an internal AI platform needs: complexity-based routing with fallback and a circuit breaker, a semantic cache, per-team token budgets and rate limits, and Prometheus metrics with a live dashboard. A load test checks answers as well as speed, including look-alike prompts a cache must not answer. The first run showed a 7B model timing out under concurrent load and quietly shifting traffic to the fallback model, so the report now separates routing decisions from the model that actually answered.</p>
+              <p>One front door for many AI models, like the internal platforms companies run. It sends easy questions to a small, cheap model and hard ones to a bigger one, remembers answers to repeated questions, and gives each team a budget and live usage charts. On a test workload it cut cost in half and total time by 44%, with every answer still correct. The first test also caught the big model quietly timing out under load, so reports now show which model actually answered, not just which one was chosen.</p>
             </div>
             <div class="side">
               <div class="metrics">
@@ -562,7 +562,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           <div class="body">
             <div class="tagline"><span class="label">MCP server · RAG</span><span class="ver">v1.0.1</span></div>
             <h3><a href="https://github.com/Enoch-Nemili/papermind" target="_blank" rel="noopener">PaperMind</a></h3>
-            <p>An MCP server that gives Claude a searchable, citable library of research papers. Hybrid search combines pgvector with Postgres full-text search through Reciprocal Rank Fusion, tuned on a labeled 36-question evaluation. Includes bearer-token authentication, a multi-stage Docker image, and fixes for two production bugs found through testing.</p>
+            <p>Gives AI assistants like Claude a research library they can search and cite. It combines meaning-based search with keyword search, and I tuned the mix on 36 questions with known answers: the right paper shows up in the top 5 results 97% of the time. It's ready to deploy, with login tokens and a Docker image, and testing caught two bugs that would have hit production.</p>
             <div class="metrics">
               <div><b>0.841</b><span>MRR on 36 labeled questions</span></div>
               <div><b>97%</b><span>recall@5</span></div>
@@ -582,7 +582,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           <div class="body">
             <div class="tagline"><span class="label">Computer vision · Vision-LLM</span><span class="ver">v1.0.0</span></div>
             <h3><a href="https://github.com/Enoch-Nemili/sentryeye" target="_blank" rel="noopener">SentryEye</a></h3>
-            <p>Traffic-incident detection from CCTV using a cascade that runs from inexpensive to expensive models. YOLOv11 and ByteTrack process every frame, motion signals flag anomalies, and a vision-LLM writes a typed incident report only when something appears wrong. Evaluated on the TAD benchmark of real accident footage.</p>
+            <p>Spots traffic accidents in CCTV video without paying an expensive AI to watch every frame. Cheap, fast models track cars on every frame, and only when something looks wrong does a vision AI step in to write an incident report. That cuts expensive AI calls by about 99%. Tested on real accident footage.</p>
             <div class="metrics">
               <div><b>~0.1%</b><span>of frames reach the vision-LLM</span></div>
               <div><b>81%</b><span>gate recall on 32 real videos</span></div>
@@ -602,7 +602,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           <div class="body">
             <div class="tagline"><span class="label">Recommender · Data infrastructure</span><span class="ver">v1.0.0</span></div>
             <h3><a href="https://github.com/Enoch-Nemili/ecommerce-recsys" target="_blank" rel="noopener">E-Commerce RecSys</a></h3>
-            <p>An end-to-end recommender built on real clickstream data: Spark pipelines with a leakage-free time split, a LightGBM ranker exported to ONNX and served from Java and Spring Boot over Redis, Kafka streaming features, FAISS retrieval and Elasticsearch search, monitored with Prometheus and Grafana.</p>
+            <p>A complete product-recommendation system built on 5 million real shopping clicks, from raw data to a live API. It learns from past behavior without peeking at the future, ranks products with a trained model, and answers in about 12 milliseconds even for the slowest requests. Built with Spark, LightGBM, Java, Redis and Kafka, with monitoring dashboards.</p>
             <div class="metrics">
               <div><b>0.954</b><span>ranker AUC</span></div>
               <div><b>12 ms</b><span>p95 latency on /recommend</span></div>
@@ -621,7 +621,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
           <div class="body">
             <div class="tagline"><span class="label">Multi-agent · LangGraph</span><span class="ver">v0.1.0</span></div>
             <h3><a href="https://github.com/Enoch-Nemili/codeagent-ai" target="_blank" rel="noopener">CodeAgent</a></h3>
-            <p>Multi-agent code review for GitHub pull requests: logic, style and security agents run in parallel on LangGraph and return schema-validated findings. A seeded-bug benchmark (20 bugs, 6 clean files, run on Ollama) showed the pipeline was silently discarding correct findings whose category was missing from the schema, and that models misplace bugs when they must count lines. Fixing both raised recall from 50% to 75%. Specialists beat one combined prompt on recall in every run, while the single prompt was more precise.</p>
+            <p>A team of AI reviewers for GitHub pull requests: one looks for logic bugs, one for style and one for security, all at once. I planted 20 known bugs to test it and found it was silently throwing away correct findings, and that the models got line numbers wrong when they had to count. Fixing both raised the share of bugs caught from 50% to 75%. The specialist team caught more bugs than a single all-in-one prompt, though the single prompt made fewer false alarms.</p>
             <div class="metrics">
               <div><b>50% → 75%</b><span>seeded bugs caught after two benchmark-driven fixes</span></div>
               <div><b>75% vs 60%</b><span>specialists vs one prompt (precision 65% vs 92%)</span></div>
@@ -641,12 +641,12 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <section class="wrap sec" id="results">
     <div class="margin"><div class="stick"><h2>Results</h2><span class="label">From real runs</span></div></div>
     <div>
-      <p class="intro">Each figure comes from an evaluation, benchmark or load test in one of the repositories above. Hover over a mark to see its value.</p>
+      <p class="intro">Every number here comes from a test in one of the repositories above. Hover over a bar to see its value.</p>
       <div class="charts">
         <figure class="chart wide">
           <p class="label">skillbench · outcome evaluations · gemini-3.5-flash-lite, 3 trials</p>
           <h4>Does the work improve with the skill?</h4>
-          <p class="sub">The same model answers two tasks per skill, three times each, with and without the skill. The debugging tasks are graded by running the code. A skill counts as helping only under a rule fixed before the run.</p>
+          <p class="sub">The same AI does each task three times with the skill and three times without. Debugging answers are graded by running the code, and a skill only counts as helping if it clears a bar set before testing.</p>
           <div class="legend"><span><i class="sw before"></i>Without the skill</span><span><i class="sw after"></i>With the skill</span></div>
           <div class="dumb" id="dumb" role="img" aria-label="Fully passed answers out of 6. repro-before-fix 0 to 6, helps. release-polish 1 to 5, helps. mcp-server-hardening 2 to 4, no measured benefit. retrieval-eval 0 to 0, no measured benefit.">
             <div class="dhead"><span>Skill</span><span class="ticks"><span>0</span><span>2</span><span>4</span><span>6 of 6</span></span><span class="r">Passed</span><span class="vh">Verdict</span></div>
