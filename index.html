@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<script>try { if (localStorage.getItem("pf-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 <style>
 /* Layout: a classic curriculum-vitae page. A quiet header, the name set large in a book serif, then
    sections laid out like a printed CV: the section title in a left column, the content on the right,
@@ -328,63 +329,71 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   .facts b { font-size: 1.7rem; }
 }
 
-/* ---------- marbled ink: the opening stage and the closing panel ----------
-   The marble is one greyscale map, inked navy by a small WebGL shader that lets it flow and part
-   around the cursor. Without WebGL (or before it loads) the same marble shows as a still image. */
-.ink {
-  --bg: #080D19; --surface: rgba(14,22,42,.72); --surface-2: #14203C; --line: rgba(190,208,245,.20);
-  --fg: #F3F1EA; --muted: #BCC6DA; --faint: #93A0BA; --accent: #C9D8F6;
-  --accent-soft: rgba(201,216,246,.12); --on-accent: #0A1122; --good: #7FD3A3;
-  color: var(--fg); color-scheme: dark;
+/* ---------- marbled ink: one living background behind the whole page ----------
+   The marble is a greyscale map, inked by a small WebGL shader that lets it flow, drift with the
+   scroll and part around the cursor. Navy ink by default; the light theme inks it on ivory paper.
+   Without WebGL (or before it loads) the same marble shows as a still image. */
+:root[data-theme="dark"] {
+  --bg: #080D19; --surface: rgba(11,18,35,.90); --surface-2: #14203C; --line: rgba(190,208,245,.20);
+  --fg: #F3F1EA; --muted: #C3CCDE; --faint: #A3AFC8; --accent: #C9D8F6;
+  --accent-soft: rgba(201,216,246,.12); --on-accent: #0A1122; --good: #7FD3A3; --veil: 8,13,25;
 }
-.stage { position: relative; isolation: isolate; overflow: hidden; background: #080D19; margin-top: -61px; padding-top: 61px; }
-.marble { position: absolute; inset: 0; z-index: -2; background: #080D19 url("assets/marble-navy.webp") center / cover; }
+:root[data-theme="light"] {
+  --bg: #F8F7F3; --surface: rgba(255,255,255,.93); --line: rgba(30,58,110,.20);
+  --muted: #414753; --faint: #5F6672; --veil: 248,247,243;
+}
+body { background: transparent; } html { background: var(--bg); }
+.marble { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: var(--bg); }
+.marble i { position: absolute; inset: 0; background: url("assets/marble-navy.webp") center / cover; }
+:root[data-theme="light"] .marble i { filter: invert(1) hue-rotate(180deg); }
 .marble canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
 .marble canvas.live { opacity: 1; }
-.stage::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(to top, rgba(8,13,25,.94) 0, rgba(8,13,25,.80) 130px, transparent 300px),
-    linear-gradient(to bottom, rgba(8,13,25,.72) 0, transparent 130px),
-    linear-gradient(97deg, rgba(8,13,25,.95) 0, rgba(8,13,25,.90) 40%, rgba(8,13,25,.42) 62%, transparent 82%);
-}
+.marble::after { content: ""; position: absolute; inset: 0; background: rgb(var(--veil)); opacity: var(--dim, 0); }
+
+.stage { position: relative; isolation: isolate; margin-top: -61px; padding-top: 61px; }
 .stage .hero { min-height: min(720px, calc(100svh - 190px)); align-items: center; padding-block: 88px 72px; }
+.stage .hero > div { position: relative; }
+.stage .hero > div::before {
+  content: ""; position: absolute; z-index: -1; inset: -90px -110px -90px -150px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--veil),.90) 50%, rgba(var(--veil),.70) 76%, transparent);
+}
 .stage h1 { font-size: clamp(3.4rem, 1.6rem + 6.6vw, 7.2rem); line-height: .92; letter-spacing: -.035em; margin-bottom: 20px; }
+.stage .eyebrow { display: inline-block; color: var(--fg); background: rgba(var(--veil),.88); padding: 5px 11px; margin-left: -1px; border: 1px solid var(--line); border-radius: 99px; }
 .stage .title { color: var(--accent); font-size: clamp(1.4rem, 1.1rem + .9vw, 1.85rem); }
-.stage .lede { max-width: 34em; }
-.stage .btn:not(.primary) { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.stage .lede { max-width: 34em; color: var(--fg); }
 .stage .portrait { width: 248px; background: #FBFBFA; padding: 10px 10px 0; border-radius: 3px; box-shadow: 0 30px 70px -24px rgba(0,0,0,.8); }
 .stage .portrait img { width: 100%; height: 276px; border: 0; border-radius: 1px; }
 .stage .portrait figcaption { margin: 0; padding: 12px 2px 13px; color: #3E434C; }
 .stage .portrait .dot { background: #2F7A4D; }
-.stage .facts { margin: 0; border-bottom: 0; }
-.stage .facts div { padding-block: 26px 30px; }
+.stage .facts { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(var(--veil),.80); }
+.stage .facts div { padding: 24px 24px 24px; }
 .stage .facts b { font-size: 2.5rem; }
+.stage .facts span { color: var(--muted); }
 
 .top { transition: background .3s, border-color .3s; }
-.top.ink { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.top.ink.moved { background: rgba(8,13,25,.82); border-color: var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.top.ink .icon-btn { background: rgba(8,13,25,.35); }
+.top:not(.moved) { background: linear-gradient(rgba(var(--veil),.94), rgba(var(--veil),.74) 65%, transparent); border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.top:not(.moved) .nav a { color: var(--fg); }
+.top .icon-btn { background: rgba(var(--veil),.45); }
+.sec#work { padding-top: 88px; }
 
-.closing { position: relative; isolation: isolate; overflow: hidden; background: #080D19; margin-top: 24px; }
-.closing::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("assets/marble-navy.webp") 60% 30% / cover; }
-.closing::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8,13,25,.92) 0, rgba(8,13,25,.78) 70px, transparent 170px), linear-gradient(97deg, rgba(8,13,25,.95) 0, rgba(8,13,25,.90) 48%, rgba(8,13,25,.45) 74%, rgba(8,13,25,.15)); }
-.closing .sec { border-top: 0; padding-block: 104px 88px; }
+.closing .sec { padding-block: 104px 88px; }
 .closing h2 { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem); }
 .closing .mail { font-size: clamp(1.35rem, .9rem + 2vw, 2.5rem); }
-.closing footer .wrap { border-top: 0; }
 .closing footer .wrap span { color: var(--muted); }
 
 .proj, .chart { transition: border-color .2s, box-shadow .3s, transform .3s; }
-.proj:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -30px rgba(20,40,80,.55); }
-@media (max-width: 960px) { .stage::after { background: linear-gradient(to bottom, rgba(8,13,25,.80), rgba(8,13,25,.86) 40%, rgba(8,13,25,.93)); }
-  .closing::after { background: rgba(8,13,25,.84); } }
+.proj:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -28px rgba(0,0,0,.7); }
+@media (max-width: 960px) {
+  .stage .hero > div::before { inset: -40px -24px; background: rgba(var(--veil),.62); -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 90%, transparent); }
+  .stage .facts div:nth-child(3) { padding-left: 24px; }
+}
 @media (max-width: 720px) {
   .stage .hero { min-height: 0; padding-block: 40px 44px; }
   .stage .portrait { width: 148px; display: block; }
   .stage .portrait img { height: 144px; }
   .stage .portrait figcaption { padding: 9px 0 10px; font-size: .74rem; gap: 6px; white-space: nowrap; }
   .stage .facts b { font-size: 1.9rem; }
+  .stage .facts div, .stage .facts div:nth-child(3) { padding: 18px; }
   .closing .sec { padding-block: 64px 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .proj:hover { transform: none; } }
@@ -404,7 +413,9 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="top ink" id="top">
+<div class="marble" aria-hidden="true"><i></i><canvas id="marble"></canvas></div>
+
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#hero">Enoch Nemili</a>
     <nav class="nav" aria-label="Sections">
@@ -423,8 +434,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
 </header>
 
 <main>
-  <div class="stage ink">
-  <div class="marble" aria-hidden="true"><canvas id="marble"></canvas></div>
+  <div class="stage">
   <section class="wrap hero" id="hero">
     <div>
       <p class="label eyebrow">Washington, DC</p>
@@ -800,7 +810,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
     </div>
   </section>
 
-  <div class="closing ink">
+  <div class="closing">
   <section class="wrap sec" id="contact">
     <div class="margin"><div class="stick"><h2>Contact</h2></div></div>
     <div>
@@ -871,18 +881,26 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   $$("[data-copy]").forEach(b => b.addEventListener("click", copyEmail));
 
   const root = document.documentElement;
-  try { const saved = localStorage.getItem("theme"); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
+  try { const saved = localStorage.getItem("pf-theme"); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
   function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
   function toggleTheme() {
     root.dataset.theme = isDark() ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    try { localStorage.setItem("pf-theme", root.dataset.theme); } catch (e) {}
   }
   $("#theme").addEventListener("click", toggleTheme);
 
-  /* header: ink tokens while it sits over the stage, paper once past it */
-  const topBar = $("#top"), stage = $(".stage");
-  const overStage = () => { topBar.classList.toggle("ink", stage.getBoundingClientRect().bottom > 64); topBar.classList.toggle("moved", scrollY > 24); };
-  addEventListener("scroll", overStage, { passive: true }); overStage();
+  /* the marble is at full strength on the opening screen, dims behind the reading sections,
+     and comes back up for the contact section */
+  const topBar = $("#top"), marble = $(".marble"), stage = $(".stage"), closing = $(".closing");
+  const clamp = x => Math.max(0, Math.min(1, x));
+  function onScroll() {
+    const h = innerHeight;
+    topBar.classList.toggle("moved", scrollY > 24);
+    const past = clamp((h * .9 - stage.getBoundingClientRect().bottom) / (h * .5));
+    const end = clamp((h - closing.getBoundingClientRect().top) / (h * .45));
+    marble.style.setProperty("--dim", (.80 * past - .08 * end * past).toFixed(3));
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
 
   /* marbled ink */
   (() => {
@@ -892,10 +910,10 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
 in vec2 p; out vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
     const FS = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform sampler2D m; uniform vec2 r; uniform float t; uniform vec2 q; uniform float k;
+uniform sampler2D m; uniform vec2 r; uniform float t; uniform vec2 q; uniform float k; uniform float s; uniform float l;
 void main(){
   float a = r.x / r.y, b = 16. / 9.;
-  vec2 u = v - .5; u *= a > b ? vec2(1., b / a) : vec2(a / b, 1.); u = u * .86 + .5;
+  vec2 u = v - .5; u *= a > b ? vec2(1., b / a) : vec2(a / b, 1.); u = u * .74 + .5; u.y -= s;
   vec2 w = u * 5.;
   u += .020 * vec2(sin(w.y * 1.3 + t * .23) + .6 * sin(w.x * 2.1 - t * .17), cos(w.x * 1.1 - t * .19) + .6 * cos(w.y * 1.9 + t * .21));
   vec2 d = (v - q) * vec2(a, 1.); float g = k * exp(-dot(d, d) * 16.);
@@ -904,7 +922,11 @@ void main(){
   vec3 z = mix(vec3(.031,.051,.098), vec3(.071,.149,.314), smoothstep(0., .35, x));
   z = mix(z, vec3(.243,.400,.698), smoothstep(.35, .72, x));
   z = mix(z, vec3(.808,.863,.969), smoothstep(.72, 1., x) * (.72 + .28 * sin(u.x * 7. + t * .3)));
-  o = vec4(z + g * x * .10, 1.);
+  z += g * x * .10;
+  vec3 y = mix(vec3(.973,.969,.953), vec3(.800,.843,.925), smoothstep(0., .35, x));
+  y = mix(y, vec3(.482,.592,.784), smoothstep(.35, .72, x));
+  y = mix(y, vec3(.149,.263,.478), smoothstep(.72, 1., x));
+  o = vec4(mix(z, y, l), 1.);
 }`;
     const pr = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
@@ -916,30 +938,30 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), ur = U("r"), ut = U("t"), uq = U("q"), uk = U("k");
-    let ready = false, seen = true, raf = 0, last = 0, t = 0, k = 0, kTo = 0, mx = .8, my = .5, qx = .8, qy = .5;
+    const U = n => gl.getUniformLocation(pr, n), ur = U("r"), ut = U("t"), uq = U("q"), uk = U("k"), us = U("s"), ul = U("l");
+    let sc = scrollY, light = isDark() ? 0 : 1, ready = false, raf = 0, last = 0, t = 0, k = 0, kTo = 0, mx = .8, my = .5, qx = .8, qy = .5;
     function draw() {
-      gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, t); gl.uniform2f(uq, qx, qy); gl.uniform1f(uk, k);
+      gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, t); gl.uniform2f(uq, qx, qy); gl.uniform1f(uk, k); gl.uniform1f(us, reduce ? 0 : (sc / Math.max(1, root.scrollHeight - innerHeight) - .5) * .20); gl.uniform1f(ul, light);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function frame(now) {
       raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
-      const e = 1 - Math.exp(-dt * 4); qx += (mx - qx) * e; qy += (my - qy) * e; k += (kTo - k) * e;
+      const e = 1 - Math.exp(-dt * 4); qx += (mx - qx) * e; qy += (my - qy) * e; k += (kTo - k) * e; sc += (scrollY - sc) * e; light += ((isDark() ? 0 : 1) - light) * e;
       draw(); play();
     }
-    function play() { if (ready && seen && !reduce && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
+    function play() { if (ready && !reduce && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
     function pause() { cancelAnimationFrame(raf); raf = 0; }
     function size() {
       const s = Math.min(devicePixelRatio || 1, 1.5);
-      c.width = Math.max(1, Math.round(stage.clientWidth * s)); c.height = Math.max(1, Math.round(stage.clientHeight * s));
+      c.width = Math.max(1, Math.round(marble.clientWidth * s)); c.height = Math.max(1, Math.round(marble.clientHeight * s));
       gl.viewport(0, 0, c.width, c.height); if (ready) draw();
     }
-    new ResizeObserver(size).observe(stage);
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? play() : pause(); }).observe(stage);
+    new ResizeObserver(size).observe(marble);
+    if (reduce) new MutationObserver(() => { light = isDark() ? 0 : 1; if (ready) draw(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : play());
     if (matchMedia("(pointer: fine)").matches && !reduce) {
-      stage.addEventListener("pointermove", e => { const b = stage.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width; my = 1 - (e.clientY - b.top) / b.height; kTo = 1; });
-      stage.addEventListener("pointerleave", () => { kTo = 0; });
+      addEventListener("pointermove", e => { mx = e.clientX / marble.clientWidth; my = 1 - e.clientY / marble.clientHeight; kTo = 1; }, { passive: true });
+      root.addEventListener("pointerleave", () => { kTo = 0; });
     }
     c.addEventListener("webglcontextlost", () => { ready = false; pause(); c.classList.remove("live"); });
     const im = new Image();
