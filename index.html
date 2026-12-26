@@ -397,6 +397,36 @@ body { background: transparent; } html { background: var(--bg); }
   .closing .sec { padding-block: 64px 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .proj:hover { transform: none; } }
+
+/* how the projects fit together */
+.sec#system { border-top: 0; padding-top: 88px; padding-bottom: 0; }
+.fit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; }
+.fit a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 15px; transition: border-color .2s; }
+.fit a:hover { border-color: var(--accent); }
+.fit b { display: block; font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; line-height: 1.25; }
+.fit a span { display: block; margin-top: 3px; font-size: .82rem; line-height: 1.45; color: var(--muted); }
+.fit .say { grid-column: 2 / -1; align-self: center; margin: 0; padding-left: 14px; font-size: 1.125rem; line-height: 1.65; color: var(--fg); }
+.fit .j { display: flex; align-items: center; gap: 9px; min-height: 46px; margin: 0; padding-left: 17px; font-size: .78rem; line-height: 1.3; color: var(--muted); position: relative; }
+.fit .j::before { content: ""; align-self: stretch; width: 1px; background: var(--accent); flex: none; }
+.fit .j::after { content: ""; position: absolute; left: 14px; bottom: 0; width: 7px; height: 7px; border: solid var(--accent); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.fit .j.first { grid-column: 1; }
+.fit .j.all { display: none; }
+.fit > a:first-child { align-self: end; }
+.fit .whole { grid-column: 1 / -1; border-color: var(--accent); padding: 18px 20px 19px; }
+.fit .whole b { font-size: 1.6rem; } .fit .whole span { font-size: .92rem; }
+.also { margin: 18px 0 0; font-size: .92rem; color: var(--muted); max-width: 46em; }
+.also a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
+.rules h3 { font-size: 1.2rem; margin: 0 0 6px; } .rules p { margin: 0; font-size: .92rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .fit { grid-template-columns: minmax(0, 1fr); }
+  .fit .say { grid-column: 1; order: -1; padding: 0 0 24px; }
+  .fit > * { order: var(--o, 0); }
+  .fit .j:not(.first):not(.all) { min-height: 0; padding: 7px 0 14px 17px; }
+  .fit .j:not(.first):not(.all)::before, .fit .j:not(.first):not(.all)::after { content: none; }
+  .fit .j.all { display: flex; color: var(--fg); }
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
 </style>
 </head>
 <body>
@@ -464,6 +494,33 @@ body { background: transparent; } html { background: var(--bg); }
     </div>
   </div>
   </div>
+
+  <section class="wrap sec" id="system">
+    <div class="margin"><div class="stick"><h2>How It Fits Together</h2><span class="label">One system</span></div></div>
+    <div>
+      <div class="fit">
+        <a href="#p-redteam" style="--o:1"><b>Red Team Lab</b><span>Attacks the guardrails</span></a>
+        <p class="say">How do you put an AI model in front of real customers without it leaking data, being tricked, or costing too much? Each project here answers one part. I built and measured every piece on its own, then plugged them together.</p>
+        <p class="j first" style="--o:2">finds holes to fix</p>
+        <a href="#p-aegis" style="--o:3;grid-column:1"><b>Aegis AI</b><span>Guardrails</span></a>
+        <a href="#p-dispute" style="--o:5"><b>Dispute Agent</b><span>AI support agent</span></a>
+        <a href="#p-gateway" style="--o:7"><b>LLM Gateway</b><span>Model traffic and cost</span></a>
+        <a href="#p-evalforge" style="--o:9"><b>EvalForge</b><span>Tests every release</span></a>
+        <p class="j" style="--o:4">checks what goes in and out</p>
+        <p class="j" style="--o:6">talks to the customer</p>
+        <p class="j" style="--o:8">carries every AI call</p>
+        <p class="j" style="--o:10">blocks changes that make it worse</p>
+        <p class="j all" style="--o:11">all four plug into</p>
+        <a class="whole" href="#p-harborline" style="--o:11"><b>Harborline Assist</b><span>The full system: a support agent with safety checks, cost controls and a person approving every refund.</span></a>
+      </div>
+      <p class="also">The way I tested <a href="#p-papermind">PaperMind</a>'s search also became one of the skills in <a href="#p-skillbench">skillbench</a>. Next up: a smarter router for running large models on your own servers.</p>
+      <div class="rules">
+        <div><h3>Measure first, then claim</h3><p>Every number here comes from a real run, and the scripts are in the repositories.</p></div>
+        <div><h3>Report what didn't work</h3><p>Weak spots and failed experiments are written down next to the results.</p></div>
+        <div><h3>Turn every bug into a test</h3><p>When testing finds a problem, a test is added so it can't come back.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section class="wrap sec" id="work">
     <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Eleven projects</span></div></div>
@@ -802,7 +859,7 @@ body { background: transparent; } html { background: var(--bg); }
     <div class="margin"><div class="stick"><h2>Skills</h2></div></div>
     <div>
       <div class="skills">
-        <div><h4>AI &amp; Retrieval</h4><ul><li>RAG</li><li>MCP</li><li>Agent Skills</li><li>LangGraph</li><li>pgvector</li><li>Hybrid search</li><li>LLM evaluation</li></ul></div>
+        <div><h4>AI &amp; Retrieval</h4><ul><li>RAG</li><li>MCP</li><li>Agent Skills</li><li>LangGraph</li><li>pgvector</li><li>Hybrid search</li><li>LLM evaluation</li><li>OpenAI, Gemini, Ollama</li><li>Pydantic</li></ul></div>
         <div><h4>Backend &amp; Data</h4><ul><li>Python</li><li>Java</li><li>FastAPI</li><li>Spring Boot</li><li>PostgreSQL</li><li>Redis</li><li>Kafka</li><li>Elasticsearch</li><li>Spark</li></ul></div>
         <div><h4>Machine Learning</h4><ul><li>PyTorch</li><li>LightGBM</li><li>ONNX</li><li>FAISS</li><li>YOLO</li><li>scikit-learn</li></ul></div>
         <div><h4>Engineering Practice</h4><ul><li>Docker</li><li>GitHub Actions</li><li>pytest</li><li>ruff, mypy</li><li>Prometheus</li><li>Grafana</li><li>Locust</li></ul></div>
@@ -1040,6 +1097,7 @@ void main(){
   const go = h => () => { const el = $(h); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
   const open = u => () => { const a = document.createElement("a"); a.href = u; a.target = "_blank"; a.rel = "noopener"; a.click(); };
   const items = [
+    ["How It Fits Together", "Section", go("#system")],
     ["Selected Work", "Section", go("#work")],
     ["Results", "Section", go("#results")],
     ["Experience", "Section", go("#experience")],
