@@ -385,14 +385,14 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>9</b><span>open-source projects</span></div>
+      <div><b>10</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
   </div>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Nine projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Ten projects</span></div></div>
     <div>
       <p class="intro">Each project is open source, with continuous integration, a tagged release, and a measured result.</p>
       <div class="work">
@@ -437,6 +437,29 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
               <div class="links">
                 <a href="https://enoch-nemili.github.io/aegis-ai/" target="_blank" rel="noopener">Live demo</a>
                 <a href="https://github.com/Enoch-Nemili/aegis-ai" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj feature" id="p-dispute">
+          <a class="shot" href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener"><img src="assets/dispute-agent.png" alt="Dispute Agent: no money moved without a human in 240 evaluated conversations" width="1280" height="640"></a>
+          <div class="body">
+            <div class="lead">
+              <div class="tagline"><span class="label">AI agents · Tool calling · Human in the loop</span><span class="ver">v0.1.0</span></div>
+              <h3><a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Dispute Agent</a></h3>
+              <p>A tool-using support agent for a fictional bank that handles card disputes on local models. Bank rules live in code, not the prompt: the agent sees only the signed-in customer's data, policy is checked inside the tools, and a credit only becomes a request that a human approves. Four evaluation rounds on 30 scenarios found the models telling customers about actions that never happened, being hijacked by an instruction hidden in a transaction memo (blocked in code), and filing disputes on the wrong charge because they copied the example id in my own tool description. Each finding became a measured fix.</p>
+            </div>
+            <div class="side">
+              <div class="metrics">
+                <div><b>0 / 240</b><span>agent conversations that moved money without a human</span></div>
+                <div><b>33% → 70%</b><span>task success: do-nothing baseline vs best agent (qwen2.5:7b)</span></div>
+                <div><b>8 → 0</b><span>disputes on the wrong charge after fixing the tool description</span></div>
+              </div>
+              <div class="stack">Python · Ollama tool calling · pytest · GitHub Actions</div>
+              <div class="links">
+                <a href="https://github.com/Enoch-Nemili/dispute-agent#results" target="_blank" rel="noopener">Results</a>
+                <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
               </div>
             </div>
           </div>
@@ -840,6 +863,7 @@ dialog::backdrop { background: rgba(10,11,14,.45); }
     ["Contact", "Section", go("#contact")],
     ["skillbench", "Project", go("#p-skillbench")],
     ["Aegis AI", "Project", go("#p-aegis")],
+    ["Dispute Agent", "Project", go("#p-dispute")],
     ["Red Team Lab", "Project", go("#p-redteam")],
     ["EvalForge", "Project", go("#p-evalforge")],
     ["LLM Gateway", "Project", go("#p-gateway")],
