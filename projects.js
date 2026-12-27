@@ -5,12 +5,12 @@
   if (window.__projects) return; window.__projects = true;
   const HOME = "https://enoch-nemili.github.io/";
   const P = [
-    ["harborline-assist", "Harborline Assist", "Send a message through a safe bank assistant", "#cbd5e1"], ["dispute-agent", "Dispute Agent", "Be the AI and try to steal $500", "#a3e635"],
-    ["redteam-lab", "Red Team Lab", "Break in, eight ways", "#f472b6"], ["llm-gateway", "LLM Gateway", "See which model gets your question", "#22d3ee"],
-    ["evalforge", "EvalForge", "Decide if a change may ship", "#facc15"], ["aegis-ai", "Aegis AI", "Test the guardrails yourself", "#f06b7b"],
-    ["skillbench", "SkillBench", "Check an agent skill as you type", "#34c7a6"], ["papermind", "PaperMind", "Ask questions across research papers", "#a78bfa"],
-    ["codeagent-ai", "CodeAgent", "Three AI reviewers, one clean report", "#60a5fa"], ["sentryeye", "SentryEye", "Catches crashes on traffic cameras", "#f59e0b"],
-    ["ecommerce-recsys", "E-Commerce RecSys", "Recommendations, ranked in your browser", "#4ade80"], ["ai-visualized", "AI, Visualized", "Six posters running real models", "#fb923c"],
+    ["harborline-assist", "Harborline Assist", "Send a message through six gates", "#ffc91f"], ["dispute-agent", "Dispute Agent", "Try to open the bank vault", "#a8e6c1"],
+    ["redteam-lab", "Red Team Lab", "Watch 207 attacks hit a wall", "#ff7a1a"], ["llm-gateway", "LLM Gateway", "Break an AI model and see what happens", "#22d3ee"],
+    ["evalforge", "EvalForge", "Drop 400 balls to test for luck", "#f0bd4f"], ["aegis-ai", "Aegis AI", "Throw messages at the shield", "#e8834c"],
+    ["skillbench", "SkillBench", "Turn over four holographic cards", "#a68bff"], ["papermind", "PaperMind", "Search a drawer of research papers", "#d9a066"],
+    ["codeagent-ai", "CodeAgent", "Three pens mark up your code", "#7ea2ff"], ["sentryeye", "SentryEye", "Stop a car and see who notices", "#ffd34d"],
+    ["ecommerce-recsys", "E-Commerce RecSys", "Tap what you like and the shop re-sorts", "#8f8fff"], ["ai-visualized", "AI, Visualized", "Six posters running real models", "#fb923c"],
   ];
   const here = location.pathname.split("/").filter(Boolean)[0] || "", at = P.findIndex(p => p[0] === here), host = document.createElement("div"), root = host.attachShadow({ mode: "open" });
   root.innerHTML = `<style>
