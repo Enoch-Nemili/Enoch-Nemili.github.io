@@ -6,6 +6,7 @@
   const HOME = "https://enoch-nemili.github.io/";
   const P = [
     ["harborline-assist", "Harborline Assist", "Send a message through six gates", "#ffc91f"], ["dispute-agent", "Dispute Agent", "Try to open the bank vault", "#a8e6c1"],
+    ["switchboard", "Switchboard", "Run a telephone exchange for AI", "#e0ad4f"],
     ["tripwire", "Tripwire", "Try to rob a customer", "#cdbef7"], ["little-teller", "Little Teller", "Mark a small AI's homework", "#ffe27a"],
     ["redteam-lab", "Red Team Lab", "Watch 207 attacks hit a wall", "#ff7a1a"], ["llm-gateway", "LLM Gateway", "Break an AI model and see what happens", "#22d3ee"],
     ["evalforge", "EvalForge", "Drop 400 balls to test for luck", "#f0bd4f"], ["aegis-ai", "Aegis AI", "Throw messages at the shield", "#e8834c"],

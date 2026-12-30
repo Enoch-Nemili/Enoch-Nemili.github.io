@@ -138,6 +138,12 @@
         if (p > .46) { const k = ease((p - .46) * 10); g.strokeStyle = C.good; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 36, cy + 4); g.lineTo(cx + 36 + 9 * k, cy + 4 + 10 * k); g.lineTo(cx + 36 + 9 * k + 20 * k, cy + 14 * k + 4 - 26 * k); g.stroke(); }
         else if (w) for (let i = 0; i < 3; i++) dot(cx + 38 + i * 12, cy, 3.4, C.faint, mod(t * 2.4 - i * .3, 1.2) < .6 ? 1 : .25);
       },
+      /* calls are plugged into whichever server will answer soonest */
+      switchboard(t) {
+        const n = 4, ys = i => H * (.16 + i * .225), x0 = W * .16, x1 = W * .72, cols = [C.accent, C.fg, C.sky, C.bad];
+        for (let i = 0; i < n; i++) { box(x1, ys(i) - 15, W * .2, 30, C.line, 2); dot(x1 - 16, ys(i), 9, C.fg); dot(x1 - 16, ys(i), 4, C.surface); dot(x0, ys(i), 9, C.fg); dot(x0, ys(i), 4, C.surface); }
+        for (let i = 0; i < n; i++) { const q = t / 3.6 + i * .27, e = Math.floor(q), p = q - e, to = Math.floor(h(e * 5 + i * 13) * n), k = ease(p * 5) * (1 - ease((p - .82) * 7)), sag = H * (.13 + .03 * Math.sin(t * 3 + i)); if (k <= 0) continue; const ex = x0 + (x1 - 16 - x0) * k, ey = ys(i) + (ys(to) - ys(i)) * k; g.globalAlpha = 1; g.strokeStyle = cols[i]; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(x0, ys(i)); g.bezierCurveTo(x0 + (ex - x0) * .3, ys(i) + sag, x0 + (ex - x0) * .7, ey + sag, ex, ey); g.stroke(); g.lineCap = "butt"; slab(x1 + 4, ys(to) - 9, W * .18 * (1 - ease((p - .2) * 1.7)) * (p > .15 ? 1 : 0), 18, cols[i], .9); }
+      },
       /* payment tickets cross a red beam; the bad ones get stamped */
       tripwire(t) {
         const sp = W / 6, bx = W * .58, w = sp * .66, hh = H * .5; line(0, H * .16, W, H * .16, C.fg, 5);
@@ -315,6 +321,7 @@
     ["AI, Visualized", "Project", go("#p-visualized")],
     ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
+    ["Switchboard", "Project", go("#p-switchboard")],
     ["Tripwire", "Project", go("#p-tripwire")],
     ["Little Teller", "Project", go("#p-teller")],
     ["Red Team Lab", "Project", go("#p-redteam")],

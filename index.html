@@ -82,7 +82,7 @@
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>14</b><span>open-source projects</span></div>
+      <div><b>15</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
@@ -107,7 +107,7 @@
         <p class="j all" style="--o:11">all four plug into</p>
         <a class="whole" href="#p-harborline" style="--o:11"><b>Harborline Assist</b><span>The full system: a support agent with safety checks, cost controls and a person approving every refund.</span></a>
       </div>
-      <p class="also">The way I tested <a href="#p-papermind">PaperMind</a>'s search also became one of the skills in <a href="#p-skillbench">skillbench</a>. Next up: a smarter router for running large models on your own servers.</p>
+      <p class="also">The way I tested <a href="#p-papermind">PaperMind</a>'s search also became one of the skills in <a href="#p-skillbench">skillbench</a>. And <a href="#p-switchboard">Switchboard</a> shares AI requests between several servers.</p>
       <div class="rules">
         <div><h3>Measure first, then claim</h3><p>Every number here comes from a real run, and the scripts are in the repositories.</p></div>
         <div><h3>Report what didn't work</h3><p>Weak spots and failed experiments are written down next to the results.</p></div>
@@ -117,13 +117,14 @@
   </section>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Fourteen projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Fifteen projects</span></div></div>
     <div>
       <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
       <div class="pick">
         <div class="roster" role="tablist" aria-label="Projects" aria-orientation="vertical">
           <button type="button" role="tab" id="t-harborline" aria-controls="p-harborline" aria-selected="true" tabindex="0">Harborline Assist</button>
           <button type="button" role="tab" id="t-dispute" aria-controls="p-dispute" aria-selected="false" tabindex="-1">Dispute Agent</button>
+          <button type="button" role="tab" id="t-switchboard" aria-controls="p-switchboard" aria-selected="false" tabindex="-1">Switchboard</button>
           <button type="button" role="tab" id="t-tripwire" aria-controls="p-tripwire" aria-selected="false" tabindex="-1">Tripwire</button>
           <button type="button" role="tab" id="t-teller" aria-controls="p-teller" aria-selected="false" tabindex="-1">Little Teller</button>
           <button type="button" role="tab" id="t-redteam" aria-controls="p-redteam" aria-selected="false" tabindex="-1">Red Team Lab</button>
@@ -168,6 +169,20 @@
             <div class="links">
             <a href="https://enoch-nemili.github.io/dispute-agent/" target="_blank" rel="noopener">Website</a>
             <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
+          <article class="proj" id="p-switchboard" role="tabpanel" aria-labelledby="t-switchboard">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">AI infrastructure · Load balancing</span><span class="ver">v0.1.0</span></div>
+            <h3>Switchboard</h3>
+            <p>An AI server has to read your whole message before it answers, unless it still remembers most of it. Switchboard guesses what each server remembers and how much reading is waiting there, then picks the one that will answer soonest. I tested it on real traffic with simulated servers, where it clearly beat the usual recipe. On real AI servers on my laptop the first version lost, which exposed two bugs. The fixed version ties with the usual recipe there, the best it can do when every server shares one chip.</p>
+            <div class="metrics">
+            <div><b>36%</b><span>shorter waits than the usual recipe for the unluckiest 1 in 10 chats: real traffic, simulated servers</span></div><div><b>35,639</b><span>real requests in the two public logs I used</span></div><div><b>2 of 3</b><span>rules passed on real AI servers on my laptop. It missed one: 26% faster than ignoring memory, not 30%</span></div>
+            </div>
+            <div class="stack">Python · asyncio · llama.cpp · JavaScript · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/switchboard/" target="_blank" rel="noopener">Run the exchange</a>
+            <a href="https://github.com/Enoch-Nemili/switchboard" target="_blank" rel="noopener">Source code</a>
             </div>
           </article>
           <article class="proj" id="p-tripwire" role="tabpanel" aria-labelledby="t-tripwire">
