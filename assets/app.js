@@ -138,6 +138,17 @@
         if (p > .46) { const k = ease((p - .46) * 10); g.strokeStyle = C.good; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 36, cy + 4); g.lineTo(cx + 36 + 9 * k, cy + 4 + 10 * k); g.lineTo(cx + 36 + 9 * k + 20 * k, cy + 14 * k + 4 - 26 * k); g.stroke(); }
         else if (w) for (let i = 0; i < 3; i++) dot(cx + 38 + i * 12, cy, 3.4, C.faint, mod(t * 2.4 - i * .3, 1.2) < .6 ? 1 : .25);
       },
+      /* payment tickets cross a red beam; the bad ones get stamped */
+      tripwire(t) {
+        const sp = W / 6, bx = W * .58, w = sp * .66, hh = H * .5; line(0, H * .16, W, H * .16, C.fg, 5);
+        for (let i = -1; i < 7; i++) { const n = i - Math.floor(t * 62 / sp), x = mod(t * 62, sp) + i * sp, bad = mod(n, 3) === 1, k = ease((x + w / 2 - bx) / 26), a = Math.sin(t * 2.2 + n) * .05 + (bad ? Math.sin((x - bx) / 13) * Math.exp(-Math.max(0, x - bx) / 90) * .16 * k : 0); g.save(); g.translate(x + w / 2, H * .16); g.rotate(a); g.fillStyle = bad && k > .5 ? C.bad : C.accent; g.fillRect(-w / 2, 4, w, hh); g.fillStyle = C.surface; g.fillRect(-w * .36, hh * .24, w * .5, 6); g.fillRect(-w * .36, hh * .42, w * .7, 11); if (bad && k > .1) { g.strokeStyle = C.surface; g.lineWidth = 5; g.beginPath(); g.moveTo(-15, hh * .66); g.lineTo(15, hh * .66 + 26); g.moveTo(15, hh * .66); g.lineTo(-15, hh * .66 + 26); g.stroke(); } g.restore(); }
+        line(bx, 0, bx, H, C.bad, 3);
+      },
+      /* a small box learns and climbs past the big one */
+      teller(t) {
+        const p = ease(mod(t, 6) / 4), y = v => H * (.88 - .74 * v), x = k => W * (.08 + .7 * k); line(W * .06, y(0), W * .94, y(0), C.line, 2); line(W * .06, y(.65), W * .94, y(.65), C.faint, 2, .5); slab(W * .82, y(.65) - 74, 74, 74, C.fg);
+        g.strokeStyle = C.accent; g.lineWidth = 5; g.beginPath(); const f = k => .49 + .47 * (1 - Math.exp(-4.2 * k)) / (1 - Math.exp(-4.2)); for (let i = 0; i <= 60 * p; i++) { const k = i / 60; g.lineTo(x(k), y(f(k))); } g.stroke(); slab(x(p) - 17, y(f(p)) - 34, 34, 34, C.accent);
+      },
       /* attacks hit the wall; about 4 in 100 get through */
       redteam(t) {
         const wx = W * .60;
@@ -304,6 +315,8 @@
     ["AI, Visualized", "Project", go("#p-visualized")],
     ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
+    ["Tripwire", "Project", go("#p-tripwire")],
+    ["Little Teller", "Project", go("#p-teller")],
     ["Red Team Lab", "Project", go("#p-redteam")],
     ["EvalForge", "Project", go("#p-evalforge")],
     ["LLM Gateway", "Project", go("#p-gateway")],
