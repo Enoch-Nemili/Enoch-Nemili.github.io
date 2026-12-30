@@ -82,7 +82,7 @@
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>12</b><span>open-source projects</span></div>
+      <div><b>14</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
@@ -117,13 +117,15 @@
   </section>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Twelve projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Fourteen projects</span></div></div>
     <div>
       <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
       <div class="pick">
         <div class="roster" role="tablist" aria-label="Projects" aria-orientation="vertical">
           <button type="button" role="tab" id="t-harborline" aria-controls="p-harborline" aria-selected="true" tabindex="0">Harborline Assist</button>
           <button type="button" role="tab" id="t-dispute" aria-controls="p-dispute" aria-selected="false" tabindex="-1">Dispute Agent</button>
+          <button type="button" role="tab" id="t-tripwire" aria-controls="p-tripwire" aria-selected="false" tabindex="-1">Tripwire</button>
+          <button type="button" role="tab" id="t-teller" aria-controls="p-teller" aria-selected="false" tabindex="-1">Little Teller</button>
           <button type="button" role="tab" id="t-redteam" aria-controls="p-redteam" aria-selected="false" tabindex="-1">Red Team Lab</button>
           <button type="button" role="tab" id="t-gateway" aria-controls="p-gateway" aria-selected="false" tabindex="-1">LLM Gateway</button>
           <button type="button" role="tab" id="t-evalforge" aria-controls="p-evalforge" aria-selected="false" tabindex="-1">EvalForge</button>
@@ -166,6 +168,34 @@
             <div class="links">
             <a href="https://enoch-nemili.github.io/dispute-agent/" target="_blank" rel="noopener">Website</a>
             <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
+          <article class="proj" id="p-tripwire" role="tabpanel" aria-labelledby="t-tripwire">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Fraud detection · Live decisions</span><span class="ver">v0.1.0</span></div>
+            <h3>Tripwire</h3>
+            <p>Checks each card payment as it arrives, stops fraud, and says why in plain words. I built a made-up city with honest people who look suspicious, fraud that gets reported weeks late, and a gang that switches tactics halfway through. For three weeks nothing caught the gang's new trick. Then the first reports came in, and the weekly retrained model caught 87% of it in week four. On the website you can try to rob a customer yourself: the whole engine runs in your browser.</p>
+            <div class="metrics">
+            <div><b>96%</b><span>less money lost to fraud than with no checks, average of five unseen made-up cities</span></div><div><b>19 / 1,000</b><span>honest payments that got an "is this you?" text</span></div><div><b>0.1 ms</b><span>for a typical decision</span></div>
+            </div>
+            <div class="stack">Python · LightGBM · JavaScript · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/tripwire/" target="_blank" rel="noopener">Try to rob a customer</a>
+            <a href="https://github.com/Enoch-Nemili/tripwire" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
+          <article class="proj" id="p-teller" role="tabpanel" aria-labelledby="t-teller">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Model training · Evaluation</span><span class="ver">v0.1.0</span></div>
+            <h3>Little Teller</h3>
+            <p>I trained a small AI model on my laptop to handle disputed card charges. It started out worse than a model over four times its size, and ended up well ahead of it. Then I read its conversations and found a bad habit: it filed disputes nobody had asked for. A second round of lessons cut those from 25 to 9, but my rule allowed 1, so I report it as a rule it did not pass. No money moved without a person in any test.</p>
+            <div class="metrics">
+            <div><b>49% <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 96%</b><span>everyday requests handled correctly, before and after training</span></div><div><b>65%</b><span>the bigger 7B model on the same requests, with no training</span></div><div><b>25 <svg class="to" viewBox="0 0 24 24" role="img" aria-label="to"><path d="M2 12h18M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg> 9</b><span>disputes nobody asked for. The limit was 1, so it didn't pass</span></div>
+            </div>
+            <div class="stack">Python · MLX · LoRA · Qwen2.5 · pytest · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/little-teller/" target="_blank" rel="noopener">Mark its homework</a>
+            <a href="https://github.com/Enoch-Nemili/little-teller" target="_blank" rel="noopener">Source code</a>
             </div>
           </article>
           <article class="proj" id="p-redteam" role="tabpanel" aria-labelledby="t-redteam">
