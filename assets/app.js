@@ -138,6 +138,18 @@
         if (p > .46) { const k = ease((p - .46) * 10); g.strokeStyle = C.good; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 36, cy + 4); g.lineTo(cx + 36 + 9 * k, cy + 4 + 10 * k); g.lineTo(cx + 36 + 9 * k + 20 * k, cy + 14 * k + 4 - 26 * k); g.stroke(); }
         else if (w) for (let i = 0; i < 3; i++) dot(cx + 38 + i * 12, cy, 3.4, C.faint, mod(t * 2.4 - i * .3, 1.2) < .6 ? 1 : .25);
       },
+      /* a climber clips in after every step, falls once, and carries on from the last anchor */
+      belay(t) {
+        const p = mod(t / 9, 1), X = i => W * (.1 + i * .2), Y = i => H * (.84 - i * .17), n = 4;
+        const u = p < .27 ? p / .27 * 2.6 : p < .33 ? 2.6 - ease((p - .27) / .06) * .6 : p < .45 ? 2 : p < .72 ? 2 + (p - .45) / .27 * 2 : 4;
+        const top = Math.min(n, Math.floor(u + .001)), k = u - top, falling = p > .27 && p < .45, who = p < .45 ? C.bad : C.accent;
+        const cx = X(top) + (top < n ? (X(top + 1) - X(top)) * k : 0), cy = Y(top) + (top < n ? (Y(top + 1) - Y(top)) * k : 0) - 16 + (falling ? Math.sin((p - .33) * 90) * 7 * (1 - ease((p - .33) / .1)) : 0);
+        for (let i = 0; i <= n; i++) { line(X(i) - W * .075, Y(i), X(i) + W * .075, Y(i), C.line, 6); if (i < n) line(X(i) + W * .075, Y(i), X(i + 1) - W * .075, Y(i + 1), C.line, 2); }
+        g.strokeStyle = C.fg; g.lineWidth = 3; g.beginPath(); g.moveTo(X(0), Y(0)); for (let i = 1; i <= top; i++) g.lineTo(X(i), Y(i)); g.lineTo(cx, cy + 6); g.stroke();
+        for (let i = 0; i <= n; i++) { dot(X(i), Y(i), 9, i <= top ? C.good : C.line); dot(X(i), Y(i), 3.5, C.surface); }
+        const fade = p > .36 && p < .45 ? 1 - ease((p - .36) / .06) : p > .94 ? 1 - ease((p - .94) / .05) : 1;
+        dot(cx, cy - 6, 13, p < .27 ? C.accent : who, fade); dot(cx, cy - 6, 5, C.surface, fade);
+      },
       /* calls are plugged into whichever server will answer soonest */
       switchboard(t) {
         const n = 4, ys = i => H * (.16 + i * .225), x0 = W * .16, x1 = W * .72, cols = [C.accent, C.fg, C.sky, C.bad];
@@ -321,6 +333,7 @@
     ["AI, Visualized", "Project", go("#p-visualized")],
     ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
+    ["Belay", "Project", go("#p-belay")],
     ["Switchboard", "Project", go("#p-switchboard")],
     ["Tripwire", "Project", go("#p-tripwire")],
     ["Little Teller", "Project", go("#p-teller")],

@@ -82,7 +82,7 @@
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>15</b><span>open-source projects</span></div>
+      <div><b>16</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
@@ -117,13 +117,14 @@
   </section>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Fifteen projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Sixteen projects</span></div></div>
     <div>
       <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
       <div class="pick">
         <div class="roster" role="tablist" aria-label="Projects" aria-orientation="vertical">
           <button type="button" role="tab" id="t-harborline" aria-controls="p-harborline" aria-selected="true" tabindex="0">Harborline Assist</button>
           <button type="button" role="tab" id="t-dispute" aria-controls="p-dispute" aria-selected="false" tabindex="-1">Dispute Agent</button>
+          <button type="button" role="tab" id="t-belay" aria-controls="p-belay" aria-selected="false" tabindex="-1">Belay</button>
           <button type="button" role="tab" id="t-switchboard" aria-controls="p-switchboard" aria-selected="false" tabindex="-1">Switchboard</button>
           <button type="button" role="tab" id="t-tripwire" aria-controls="p-tripwire" aria-selected="false" tabindex="-1">Tripwire</button>
           <button type="button" role="tab" id="t-teller" aria-controls="p-teller" aria-selected="false" tabindex="-1">Little Teller</button>
@@ -171,13 +172,27 @@
             <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
             </div>
           </article>
+          <article class="proj" id="p-belay" role="tabpanel" aria-labelledby="t-belay">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Backend · Reliability</span><span class="ver">v0.1.0</span></div>
+            <h3>Belay</h3>
+            <p>If a server dies just after asking the bank for your money, were you charged? Try again and you may pay twice. Don't, and you may get nothing. Belay saves an anchor after every step, like a climber, so another server can carry on from there. Each order is finished exactly once, or undone completely. I tested it by killing, freezing and cutting off real servers. The bank and courier in the test are pretend.</p>
+            <div class="metrics">
+            <div><b>0</b><span>wrong orders out of 30,000, against 36 for a careful design with retries and safe keys, and 4,851 with no recovery</span></div><div><b>224</b><span>servers killed on purpose while they handled orders, plus 112 frozen ones and 5 database crashes</span></div><div><b>4 of 4</b><span>rules passed, all written down before the final test</span></div>
+            </div>
+            <div class="stack">Java 21 · Spring Boot · PostgreSQL · JavaScript · JUnit · GitHub Actions</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/belay/" target="_blank" rel="noopener">Cut the power</a>
+            <a href="https://github.com/Enoch-Nemili/belay" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
           <article class="proj" id="p-switchboard" role="tabpanel" aria-labelledby="t-switchboard">
             <canvas class="scene" aria-hidden="true"></canvas>
-            <div class="tagline"><span class="label">AI infrastructure · Load balancing</span><span class="ver">v0.1.0</span></div>
+            <div class="tagline"><span class="label">AI infrastructure · Load balancing</span><span class="ver">v0.2.0</span></div>
             <h3>Switchboard</h3>
             <p>An AI server has to read your whole message before it answers, unless it still remembers most of it. Switchboard guesses what each server remembers and how much reading is waiting there, then picks the one that will answer soonest. I tested it on real traffic with simulated servers, where it clearly beat the usual recipe. On real AI servers on my laptop the first version lost, which exposed two bugs. The fixed version ties with the usual recipe there, the best it can do when every server shares one chip.</p>
             <div class="metrics">
-            <div><b>36%</b><span>shorter waits than the usual recipe for the unluckiest 1 in 10 chats: real traffic, simulated servers</span></div><div><b>35,639</b><span>real requests in the two public logs I used</span></div><div><b>2 of 3</b><span>rules passed on real AI servers on my laptop. It missed one: 26% faster than ignoring memory, not 30%</span></div>
+            <div><b>36%</b><span>shorter waits than the usual recipe for the unluckiest 1 in 10 chats: real traffic, simulated servers</span></div><div><b>35,639</b><span>real requests in the two public logs I used</span></div><div><b>3 of 4</b><span>rules passed on real AI servers on my laptop. It missed one: 24% faster than ignoring memory, not 30%</span></div>
             </div>
             <div class="stack">Python · asyncio · llama.cpp · JavaScript · pytest · GitHub Actions</div>
             <div class="links">
