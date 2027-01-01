@@ -82,7 +82,7 @@
   <div class="wrap">
     <div class="facts">
       <div><b>3+</b><span>years in industry</span></div>
-      <div><b>16</b><span>open-source projects</span></div>
+      <div><b>17</b><span>open-source projects</span></div>
       <div><b>2</b><span>peer-reviewed papers</span></div>
       <div><b>MS CS</b><span>George Washington University</span></div>
     </div>
@@ -117,13 +117,14 @@
   </section>
 
   <section class="wrap sec" id="work">
-    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Sixteen projects</span></div></div>
+    <div class="margin"><div class="stick"><h2>Selected Work</h2><span class="label">Seventeen projects</span></div></div>
     <div>
       <p class="intro">Every project is open source, tested automatically on each change, released with a version tag, and backed by real measurements. Pick one to see what it does.</p>
       <div class="pick">
         <div class="roster" role="tablist" aria-label="Projects" aria-orientation="vertical">
           <button type="button" role="tab" id="t-harborline" aria-controls="p-harborline" aria-selected="true" tabindex="0">Harborline Assist</button>
           <button type="button" role="tab" id="t-dispute" aria-controls="p-dispute" aria-selected="false" tabindex="-1">Dispute Agent</button>
+          <button type="button" role="tab" id="t-matinee" aria-controls="p-matinee" aria-selected="false" tabindex="-1">Matinee</button>
           <button type="button" role="tab" id="t-belay" aria-controls="p-belay" aria-selected="false" tabindex="-1">Belay</button>
           <button type="button" role="tab" id="t-switchboard" aria-controls="p-switchboard" aria-selected="false" tabindex="-1">Switchboard</button>
           <button type="button" role="tab" id="t-tripwire" aria-controls="p-tripwire" aria-selected="false" tabindex="-1">Tripwire</button>
@@ -170,6 +171,20 @@
             <div class="links">
             <a href="https://enoch-nemili.github.io/dispute-agent/" target="_blank" rel="noopener">Website</a>
             <a href="https://github.com/Enoch-Nemili/dispute-agent" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </article>
+          <article class="proj" id="p-matinee" role="tabpanel" aria-labelledby="t-matinee">
+            <canvas class="scene" aria-hidden="true"></canvas>
+            <div class="tagline"><span class="label">Full stack · Real time</span><span class="ver">v0.1.0</span></div>
+            <h3>Matinee</h3>
+            <p>Watch a film with friends in other places, all on the same frame. It sounds easy until you meet wrong clocks, slow internet and two people pressing pause at once. Django runs the accounts, rooms and invitations. Java holds the live connections. Every screen works out the true time for itself and quietly speeds up or slows down to match. In the big test the servers were real and the crowd was pretend.</p>
+            <div class="metrics">
+            <div><b>0.5%</b><span>of the time a screen was more than a tenth of a second from its room. The usual way: 31%</span></div><div><b>2.4 s</b><span>until everyone was connected again after I killed a live server. Their films didn't stop</span></div><div><b>21 ms</b><span>at most between three real browsers watching together. One frame lasts 42</span></div>
+            </div>
+            <div class="stack">Java 21 · Spring Boot · Django · PostgreSQL · Redis · React · TypeScript · WebSockets</div>
+            <div class="links">
+            <a href="https://enoch-nemili.github.io/matinee/" target="_blank" rel="noopener">Press pause</a>
+            <a href="https://github.com/Enoch-Nemili/matinee" target="_blank" rel="noopener">Source code</a>
             </div>
           </article>
           <article class="proj" id="p-belay" role="tabpanel" aria-labelledby="t-belay">

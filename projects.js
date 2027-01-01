@@ -6,6 +6,7 @@
   const HOME = "https://enoch-nemili.github.io/";
   const P = [
     ["harborline-assist", "Harborline Assist", "Send a message through six gates", "#ffc91f"], ["dispute-agent", "Dispute Agent", "Try to open the bank vault", "#a8e6c1"],
+    ["matinee", "Matinee", "Try to keep four screens together", "#ff9c86"],
     ["belay", "Belay", "Cut the power to an online shop", "#ffd60a"],
     ["switchboard", "Switchboard", "Run a telephone exchange for AI", "#e0ad4f"],
     ["tripwire", "Tripwire", "Try to rob a customer", "#cdbef7"], ["little-teller", "Little Teller", "Mark a small AI's homework", "#ffe27a"],
