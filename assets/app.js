@@ -138,6 +138,16 @@
         if (p > .46) { const k = ease((p - .46) * 10); g.strokeStyle = C.good; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 36, cy + 4); g.lineTo(cx + 36 + 9 * k, cy + 4 + 10 * k); g.lineTo(cx + 36 + 9 * k + 20 * k, cy + 14 * k + 4 - 26 * k); g.stroke(); }
         else if (w) for (let i = 0; i < 3; i++) dot(cx + 38 + i * 12, cy, 3.4, C.faint, mod(t * 2.4 - i * .3, 1.2) < .6 ? 1 : .25);
       },
+      /* four screens drift apart, then agree */
+      matinee(t) {
+        const p = mod(t / 8, 1), apart = p < .45 ? ease(p / .4) : 1 - ease((p - .45) / .22), base = mod(t / 8 * 1.15, 1), w = W * .36, hh = H * .3, good = apart < .06;
+        for (let i = 0; i < 4; i++) {
+          const x = W * (i % 2 ? .54 : .1), y = H * (i > 1 ? .5 : .1), at = mod(base + [.0, .13, -.11, .07][i] * apart, 1), sx = x + w * (.1 + at * .8), sy = y + hh * (.62 - Math.sin(at * Math.PI) * .38);
+          g.strokeStyle = C.fg; g.lineWidth = 3; g.strokeRect(x, y, w, hh);
+          for (let k = 9; k > 0; k--) { const a = at - k * .018; if (a > 0) dot(x + w * (.1 + a * .8), y + hh * (.62 - Math.sin(a * Math.PI) * .38), 4.5 - k * .4, C.sky, 1 - k / 10); }
+          dot(sx, sy, 6.5, good ? C.good : C.accent); line(x, y + hh * .84, x + w, y + hh * .84, C.line, 4); line(x, y + hh * .84, x + w * at, y + hh * .84, good ? C.good : C.accent, 4);
+        }
+      },
       /* a climber clips in after every step, falls once, and carries on from the last anchor */
       belay(t) {
         const p = mod(t / 9, 1), X = i => W * (.1 + i * .2), Y = i => H * (.84 - i * .17), n = 4;
@@ -333,6 +343,7 @@
     ["AI, Visualized", "Project", go("#p-visualized")],
     ["Harborline Assist", "Project", go("#p-harborline")],
     ["Dispute Agent", "Project", go("#p-dispute")],
+    ["Matinee", "Project", go("#p-matinee")],
     ["Belay", "Project", go("#p-belay")],
     ["Switchboard", "Project", go("#p-switchboard")],
     ["Tripwire", "Project", go("#p-tripwire")],
